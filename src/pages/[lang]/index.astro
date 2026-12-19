@@ -1,0 +1,482 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FlagIcon from '../../components/FlagIcon.astro';
+import HeroVideoPlayer from '../../components/HeroVideoPlayer.astro';
+import { GALLERY_ITEMS, SPONSORS } from '../../data/club';
+import {
+  LOCALES,
+  LOCALE_META,
+  assetPath,
+  getDictionary,
+  getLocaleStaticPaths,
+  localizedPath,
+  type Locale,
+} from '../../i18n';
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+const lang = Astro.params.lang as Locale;
+const dict = getDictionary(lang);
+
+// Select 5 diverse real club photos for asymmetric Bento gallery showcase on Home
+const previewPhotos = [
+  GALLERY_ITEMS[0], // V Extreme handgun action + club banner
+  GALLERY_ITEMS[4], // Instagram rain action
+  GALLERY_ITEMS[8], // IV Extreme PCC/Mini Rifle barricade
+  GALLERY_ITEMS[12], // Spain National Mini Rifle Champions podium
+  GALLERY_ITEMS[13], // Florida USA Extreme Open delegation
+];
+
+const marqueeItems = [
+  'ADEJE SHOOTERS CLUB · TENERIFE',
+  'DILIGENTIA · VIS · CELERITAS',
+  'IPSC HANDGUN · PCC · MINI RIFLE',
+  'EXTREME ADEJE SHOOTERS · LEVEL III',
+  'F.I.T.O. TENERIFE · LA LAGUNA',
+];
+---
+
+<BaseLayout
+  lang={lang}
+  dict={dict}
+  title={dict.meta.pages.home.title}
+  description={dict.meta.pages.home.description}
+  slug=""
+>
+  <!-- HERO SECTION — EDITORIAL CHAMPIONSHIP SPLIT -->
+  <section class="relative overflow-hidden bg-navy-950 text-white bg-range-grid">
+    <!-- Real Club Action Background -->
+    <div class="absolute inset-0">
+      <img
+        src={assetPath('/images/real/extreme-v-02.jpg')}
+        alt=""
+        class="w-full h-full object-cover object-center opacity-20"
+        loading="eager"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/92 to-navy-900/75"></div>
+      <div class="pointer-events-none absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-ipsc-kraft/15 blur-3xl animate-ambient-glow"></div>
+      <div class="pointer-events-none absolute -bottom-32 left-1/3 w-96 h-96 rounded-full bg-adeje-gold/12 blur-3xl animate-ambient-glow"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+        <div class="lg:col-span-6 space-y-6" data-reveal="left">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-ipsc-kraft/15 border border-ipsc-kraft/45 text-ipsc-kraft font-mono text-xs font-bold uppercase tracking-widest">
+            <span class="w-2 h-2 rounded-full bg-adeje-gold animate-pulse"></span>
+            {dict.home.badge}
+          </div>
+
+          <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-[4.1rem] uppercase leading-[0.98] tracking-tight">
+            {dict.home.heroTitle}{' '}
+            <span class="block text-adeje-gold mt-1">{dict.home.heroHighlight}</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
+            {dict.home.heroSubtitle}
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+            <a
+              href={localizedPath(lang, 'hazte-socio')}
+              class="btn-shimmer clip-ipsc inline-flex items-center justify-center gap-2 px-8 py-4 bg-adeje-gold hover:bg-adeje-gold-dark text-navy-950 font-display font-bold text-base uppercase tracking-wider shadow-lg shadow-adeje-gold/25 transition-all hover:-translate-y-0.5"
+            >
+              {dict.home.ctaPrimary}
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href={localizedPath(lang, 'extreme-adeje-shooters')}
+              class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-lg bg-white/8 hover:bg-white/16 border border-ipsc-kraft/45 text-white font-display font-semibold text-base uppercase tracking-wider backdrop-blur-sm transition-all hover:-translate-y-0.5"
+            >
+              {dict.home.ctaSecondary}
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive YouTube Club Video Showcase -->
+        <div class="lg:col-span-6">
+          <HeroVideoPlayer dict={dict} />
+        </div>
+      </div>
+
+      <!-- Telemetry Metrics Bar -->
+      <div class="mt-14 pt-7 border-t border-ipsc-kraft/25 grid grid-cols-2 lg:grid-cols-4 gap-6">
+        {dict.home.stats.map((stat, idx) => (
+          <div class="border-l-2 border-adeje-gold/60 pl-4 space-y-1" data-reveal data-reveal-delay={String(idx * 80)}>
+            {idx === 1 ? (
+              <p
+                class="font-display font-bold text-2xl sm:text-3xl uppercase text-adeje-gold"
+                data-counter="5"
+                data-counter-suffix="+"
+              >
+                {stat.value}
+              </p>
+            ) : idx === 2 ? (
+              <p
+                class="font-display font-bold text-2xl sm:text-3xl uppercase text-adeje-gold"
+                data-counter="3"
+              >
+                {stat.value}
+              </p>
+            ) : idx === 3 ? (
+              <div class="flex flex-wrap items-center gap-1.5 py-1">
+                {LOCALES.map((loc) => (
+                  <a
+                    href={localizedPath(loc)}
+                    title={LOCALE_META[loc].nativeName}
+                    aria-label={LOCALE_META[loc].nativeName}
+                    class="inline-flex hover:scale-115 transition-transform duration-200"
+                  >
+                    <FlagIcon lang={loc} class="w-6 h-4" />
+                  </a>
+                ))}
+              </div>
+            ) : (
+              <p class="font-display font-bold text-2xl sm:text-3xl uppercase text-adeje-gold">
+                {stat.value}
+              </p>
+            )}
+            <p class="text-xs sm:text-sm text-slate-300 leading-snug">{stat.label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- KINETIC RANGE TICKER MARQUEE -->
+  <div class="bg-adeje-gold text-navy-950 overflow-hidden border-y-2 border-navy-950 py-2.5 select-none">
+    <div class="marquee-track font-display font-bold text-sm sm:text-base uppercase tracking-[0.16em]">
+      {[0, 1].map(() => (
+        <div class="flex items-center shrink-0">
+          {marqueeItems.map((item) => (
+            <span class="inline-flex items-center gap-6 px-6">
+              <span>{item}</span>
+              <span class="font-mono text-xs opacity-60">///</span>
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- WHY CHOOSE ADEJE SHOOTERS — ASYMMETRIC EDITORIAL BLOCK -->
+  <section class="py-16 sm:py-24 bg-paper-100 dark:bg-navy-950 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end" data-reveal>
+        <div class="lg:col-span-7">
+          <p class="font-mono text-xs font-bold uppercase tracking-[0.22em] text-ipsc-kraft-dark dark:text-ipsc-kraft">
+            01 // CLUB IDENTITY
+          </p>
+          <h2 class="mt-2 font-display font-bold text-3xl sm:text-5xl uppercase text-navy-950 dark:text-white tracking-tight leading-none">
+            {dict.home.whyTitle}
+          </h2>
+        </div>
+        <p class="lg:col-span-5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+          {dict.home.whySubtitle}
+        </p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {dict.home.whyCards.map((card, idx) => (
+          <article
+            data-reveal
+            data-reveal-delay={String(idx * 90)}
+            class="card-dynamic clip-cut-tr group border border-paper-200 dark:border-white/10 bg-white dark:bg-navy-900 p-6 hover:border-ipsc-kraft dark:hover:border-adeje-gold/50 shadow-sm hover:shadow-xl"
+          >
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-11 h-11 rounded bg-navy-950 dark:bg-navy-800 text-adeje-gold flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                {card.icon === 'shield' && (
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+                  </svg>
+                )}
+                {card.icon === 'globe' && (
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 000 18M12 3a14 14 0 010 18" />
+                  </svg>
+                )}
+                {card.icon === 'trophy' && (
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zM7 6H4a2 2 0 002 4h1M17 6h3a2 2 0 01-2 4h-1" />
+                  </svg>
+                )}
+                {card.icon === 'target' && (
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9" />
+                    <circle cx="12" cy="12" r="5" />
+                    <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+                  </svg>
+                )}
+              </div>
+              <span class="font-mono text-xs font-bold text-ipsc-kraft-dark/60 dark:text-ipsc-kraft/60">
+                0{idx + 1}
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-xl uppercase text-navy-950 dark:text-white leading-snug">{card.title}</h3>
+            <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{card.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONVERSION PATHS BY PROFILE -->
+  <section class="py-16 sm:py-24 bg-paper-50 dark:bg-navy-900/70 border-y border-paper-200 dark:border-white/10 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl" data-reveal>
+        <p class="font-mono text-xs font-bold uppercase tracking-[0.22em] text-ipsc-kraft-dark dark:text-ipsc-kraft">
+          02 // MEMBERSHIP PATHS
+        </p>
+        <h2 class="mt-2 font-display font-bold text-3xl sm:text-5xl uppercase text-navy-950 dark:text-white tracking-tight leading-none">
+          {dict.home.profilesTitle}
+        </h2>
+        <p class="mt-3 text-base text-slate-600 dark:text-slate-300">
+          {dict.home.profilesSubtitle}
+        </p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+        {dict.home.profiles.map((profile, idx) => (
+          <div
+            data-reveal
+            data-reveal-delay={String(idx * 100)}
+            class:list={[
+              'card-dynamic clip-cut-tr p-7 flex flex-col justify-between',
+              idx === 0
+                ? 'card-spotlight bg-navy-950 text-white shadow-2xl border-2 border-adeje-gold/70'
+                : 'bg-white dark:bg-navy-900 text-navy-950 dark:text-white border border-paper-200 dark:border-white/10 shadow-sm hover:shadow-xl hover:border-ipsc-kraft',
+            ]}
+          >
+            <div>
+              <span
+                class:list={[
+                  'inline-block px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-widest',
+                  idx === 0
+                    ? 'bg-adeje-gold text-navy-950'
+                    : 'bg-paper-100 dark:bg-white/10 text-ipsc-kraft-dark dark:text-ipsc-kraft',
+                ]}
+              >
+                {profile.tag}
+              </span>
+              <h3 class="mt-4 font-display font-bold text-2xl uppercase leading-tight">
+                {profile.title}
+              </h3>
+              <p
+                class:list={[
+                  'mt-3 text-sm leading-relaxed',
+                  idx === 0 ? 'text-slate-300' : 'text-slate-600 dark:text-slate-300',
+                ]}
+              >
+                {profile.text}
+              </p>
+            </div>
+
+            <div class="mt-7 pt-4 border-t border-current/10">
+              <a
+                href={localizedPath(lang, profile.href)}
+                class:list={[
+                  'group inline-flex items-center gap-2 font-display font-bold text-base uppercase tracking-wider transition-colors',
+                  idx === 0
+                    ? 'text-adeje-gold hover:text-white'
+                    : 'text-navy-950 dark:text-adeje-gold hover:text-adeje-blue dark:hover:text-white',
+                ]}
+              >
+                {profile.cta}
+                <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1.5">→</span>
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- EXTREME ADEJE SHOOTERS SPOTLIGHT WITH REAL OFFICIAL POSTERS -->
+  <section class="relative overflow-hidden bg-navy-950 text-white py-16 sm:py-24">
+    <div class="absolute inset-0 bg-range-grid opacity-60"></div>
+    <div class="pointer-events-none absolute -top-20 right-10 w-80 h-80 rounded-full bg-adeje-gold/12 blur-3xl animate-ambient-glow"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 space-y-5" data-reveal="left">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 bg-ipsc-kraft/20 border border-ipsc-kraft/50 text-ipsc-kraft font-mono text-xs font-bold uppercase tracking-widest">
+            {dict.home.extremeBanner.badge}
+          </span>
+          <h2 class="font-display font-bold text-4xl sm:text-6xl uppercase tracking-tight leading-none">
+            {dict.home.extremeBanner.title}
+          </h2>
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+            {dict.home.extremeBanner.subtitle}
+          </p>
+          <ul class="space-y-2.5 pt-1">
+            {dict.home.extremeBanner.highlights.map((item) => (
+              <li class="flex items-start gap-3 text-sm sm:text-base text-slate-100">
+                <span class="mt-1 w-5 h-5 bg-adeje-gold text-navy-950 flex items-center justify-center text-xs font-black shrink-0">
+                  ✓
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="pt-3">
+            <a
+              href={localizedPath(lang, 'extreme-adeje-shooters')}
+              class="btn-shimmer clip-ipsc inline-flex items-center justify-center gap-2 px-7 py-4 bg-adeje-gold hover:bg-adeje-gold-dark text-navy-950 font-display font-bold text-base uppercase tracking-wider shadow-lg transition-all hover:-translate-y-0.5"
+            >
+              {dict.home.extremeBanner.cta}
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Real Official Competition Posters Preview Duo -->
+        <div class="lg:col-span-6" data-reveal="right" data-reveal-delay="120">
+          <div class="grid grid-cols-2 gap-4 sm:gap-5 items-center">
+            <a
+              href={localizedPath(lang, 'extreme-adeje-shooters')}
+              class="tactical-frame group block rounded-xl overflow-hidden border border-adeje-gold/50 shadow-2xl bg-black transition-transform duration-300 hover:-translate-y-1.5"
+            >
+              <img
+                src={assetPath('/images/posters/v-extreme-2026.jpg')}
+                alt="V Extreme Adeje Shooters 2026"
+                loading="lazy"
+                class="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+            </a>
+            <a
+              href={localizedPath(lang, 'extreme-adeje-shooters')}
+              class="group block rounded-xl overflow-hidden border border-ipsc-kraft/40 shadow-2xl bg-black translate-y-4 transition-transform duration-300 hover:translate-y-2"
+            >
+              <img
+                src={assetPath('/images/posters/iv-extreme-2025.jpg')}
+                alt="IV Extreme Adeje Shooters 2025"
+                loading="lazy"
+                class="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REAL CLUB PHOTOGRAPHY BENTO SHOWCASE -->
+  <section class="py-16 sm:py-24 bg-paper-100 dark:bg-navy-950 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4" data-reveal>
+        <div>
+          <p class="font-mono text-xs font-bold uppercase tracking-[0.22em] text-ipsc-kraft-dark dark:text-ipsc-kraft">
+            03 // REAL ACTION · TENERIFE
+          </p>
+          <h2 class="mt-1 font-display font-bold text-3xl sm:text-5xl uppercase text-navy-950 dark:text-white tracking-tight leading-none">
+            {dict.home.galleryPreview.title}
+          </h2>
+          <p class="mt-2 text-base text-slate-600 dark:text-slate-300 max-w-2xl">
+            {dict.home.galleryPreview.subtitle}
+          </p>
+        </div>
+        <a
+          href={localizedPath(lang, 'galeria')}
+          class="group inline-flex items-center gap-2 font-display font-bold text-base uppercase tracking-wider text-navy-950 dark:text-adeje-gold hover:text-adeje-blue dark:hover:text-white shrink-0"
+        >
+          {dict.home.galleryPreview.cta}
+          <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1.5">→</span>
+        </a>
+      </div>
+
+      <!-- Asymmetric 5-Photo Editorial Bento Grid -->
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
+        {previewPhotos.map((photo, idx) => (
+          <a
+            href={localizedPath(lang, 'galeria')}
+            data-reveal="zoom"
+            data-reveal-delay={String(idx * 80)}
+            class:list={[
+              'card-dynamic group relative rounded-xl overflow-hidden bg-navy-950 border border-paper-200 dark:border-white/10 block shadow-md hover:shadow-2xl',
+              idx === 0
+                ? 'md:col-span-7 aspect-[16/10]'
+                : idx === 1
+                  ? 'md:col-span-5 aspect-[16/10]'
+                  : 'md:col-span-4 aspect-[4/3]',
+            ]}
+          >
+            <img
+              src={assetPath(photo.src)}
+              alt={photo.captions[lang]}
+              loading="lazy"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108"
+            />
+            <span class="absolute top-3 left-3 px-2.5 py-0.5 bg-navy-950/85 text-adeje-gold font-mono text-[11px] font-bold">
+              {photo.year}
+            </span>
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/15 to-transparent flex items-end p-4 sm:p-5">
+              <p class="text-xs sm:text-sm font-semibold text-white line-clamp-2">
+                {photo.captions[lang]}
+              </p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SPONSORS STRIP -->
+  <section class="py-14 bg-paper-50 dark:bg-navy-900/70 border-t border-paper-200 dark:border-white/10 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-reveal>
+      <h2 class="font-display font-bold text-2xl sm:text-3xl uppercase text-navy-950 dark:text-white">
+        {dict.home.sponsorsTitle}
+      </h2>
+      <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+        {dict.home.sponsorsSubtitle}
+      </p>
+
+      <div class="mt-8 flex flex-wrap justify-center gap-2.5 sm:gap-3">
+        {SPONSORS.map((sponsor) => (
+          <span
+            class:list={[
+              'px-4 py-2 rounded font-mono text-xs sm:text-sm font-bold tracking-wide border transition-transform duration-200 hover:-translate-y-0.5',
+              sponsor.tier === 'institutional'
+                ? 'bg-navy-950 dark:bg-adeje-gold text-white dark:text-navy-950 border-navy-950 dark:border-adeje-gold'
+                : 'bg-white dark:bg-navy-950 text-slate-800 dark:text-slate-200 border-paper-200 dark:border-white/15 hover:border-ipsc-kraft',
+            ]}
+          >
+            {sponsor.name}
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CONVERSION CTA -->
+  <section class="relative overflow-hidden py-16 sm:py-22 bg-navy-950 text-white bg-range-grid">
+    <div class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[32rem] h-40 rounded-full bg-adeje-gold/14 blur-3xl animate-ambient-glow"></div>
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6" data-reveal>
+      <p class="font-mono text-xs font-bold uppercase tracking-[0.25em] text-ipsc-kraft">
+        ADEJE SHOOTERS CLUB · TENERIFE
+      </p>
+      <h2 class="font-display font-bold text-3xl sm:text-5xl uppercase tracking-tight">
+        {dict.home.finalCta.title}
+      </h2>
+      <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">
+        {dict.home.finalCta.subtitle}
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-3.5 pt-2">
+        <a
+          href={localizedPath(lang, 'hazte-socio')}
+          class="btn-shimmer clip-ipsc inline-flex items-center justify-center px-8 py-4 bg-adeje-gold hover:bg-adeje-gold-dark text-navy-950 font-display font-bold text-base uppercase tracking-wider shadow-lg transition-all hover:-translate-y-0.5"
+        >
+          {dict.home.finalCta.ctaPrimary}
+        </a>
+        <a
+          href={localizedPath(lang, 'contacto')}
+          class="inline-flex items-center justify-center px-8 py-4 rounded-lg bg-white/10 hover:bg-white/16 border border-ipsc-kraft/40 text-white font-display font-semibold text-base uppercase tracking-wider transition-all hover:-translate-y-0.5"
+        >
+          {dict.home.finalCta.ctaSecondary}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

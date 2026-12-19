@@ -1,0 +1,309 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Oswald", "Impact", system-ui, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Volcanic Basalt & Range Carbon */
+  --color-navy-950: #080d14;
+  --color-navy-900: #101826;
+  --color-navy-800: #19253a;
+  --color-navy-700: #253654;
+
+  /* Tenerife Atlantic Cobalt, Signal Gold & IPSC Kraft */
+  --color-adeje-blue: #1055b2;
+  --color-adeje-sky: #38bdf8;
+  --color-adeje-gold: #f4c400;
+  --color-adeje-gold-dark: #d4a900;
+  --color-ipsc-kraft: #c69c6d;
+  --color-ipsc-kraft-dark: #8c663d;
+
+  /* Warm editorial Day Mode paper & limestone */
+  --color-paper-50: #faf8f4;
+  --color-paper-100: #f3efe6;
+  --color-paper-200: #e5decb;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #f3efe6;
+    color: #0b111a;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html.dark {
+    background-color: #080d14;
+    color: #f1f5f9;
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.015em;
+  }
+}
+
+/* Signature IPSC Octagonal Chamfered Corners */
+.clip-ipsc {
+  clip-path: polygon(
+    12px 0%,
+    calc(100% - 12px) 0%,
+    100% 12px,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    12px 100%,
+    0% calc(100% - 12px),
+    0% 12px
+  );
+}
+
+.clip-cut-tr {
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+}
+
+/* Architectural Range Caution Accent Bar */
+.hazard-stripe {
+  height: 5px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #f4c400,
+    #f4c400 12px,
+    #080d14 12px,
+    #080d14 24px
+  );
+}
+
+/* Precision Crosshair Corner Brackets */
+.tactical-frame {
+  position: relative;
+}
+
+.tactical-frame::before,
+.tactical-frame::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.tactical-frame::before {
+  top: -6px;
+  left: -6px;
+  border-top: 3px solid #f4c400;
+  border-left: 3px solid #f4c400;
+}
+
+.tactical-frame::after {
+  bottom: -6px;
+  right: -6px;
+  border-bottom: 3px solid #f4c400;
+  border-right: 3px solid #f4c400;
+}
+
+/* Animated tactical range grid */
+@keyframes gridDrift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 44px 44px;
+  }
+}
+
+.bg-range-grid {
+  background-image:
+    linear-gradient(to right, rgba(198, 156, 109, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(198, 156, 109, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+  animation: gridDrift 26s linear infinite;
+}
+
+/* IPSC cardboard kraft editorial tint */
+.bg-kraft-accent {
+  background: linear-gradient(135deg, rgba(198, 156, 109, 0.22) 0%, rgba(250, 248, 244, 0.96) 100%);
+}
+
+html.dark .bg-kraft-accent {
+  background: linear-gradient(135deg, rgba(198, 156, 109, 0.14) 0%, rgba(16, 24, 38, 0.96) 100%);
+}
+
+/* Kinetic Marquee Ribbon */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Ambient floating glow */
+@keyframes ambientPulse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate3d(16px, -12px, 0) scale(1.07);
+    opacity: 0.68;
+  }
+}
+
+.animate-ambient-glow {
+  animation: ambientPulse 10s ease-in-out infinite;
+}
+
+@keyframes softFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-soft-float {
+  animation: softFloat 6s ease-in-out infinite;
+}
+
+/* Primary CTA athletic shimmer sweep */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.48) 50%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-20deg);
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-shimmer:hover::after {
+  transform: translateX(320%) skewX(-20deg);
+}
+
+/* Scroll-reveal entrance system */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal="left"] {
+  transform: translateX(-26px);
+}
+
+[data-reveal="right"] {
+  transform: translateX(26px);
+}
+
+[data-reveal="zoom"] {
+  transform: scale(0.95);
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* Interactive cursor spotlight on dark feature cards */
+.card-spotlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(244, 196, 0, 0.14),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.card-spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Editorial card hover lift */
+.card-dynamic {
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+.card-dynamic:hover {
+  transform: translateY(-4px);
+}
+
+/* Lightbox zoom-in image animation */
+@keyframes lightboxPop {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-lightbox-pop {
+  animation: lightboxPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .bg-range-grid,
+  .animate-ambient-glow,
+  .animate-soft-float,
+  .marquee-track {
+    animation: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .btn-shimmer::after {
+    display: none;
+  }
+}

@@ -1,0 +1,330 @@
+---
+import FlagIcon from './FlagIcon.astro';
+import {
+  LOCALES,
+  LOCALE_META,
+  assetPath,
+  localizedPath,
+  type Locale,
+  type Dictionary,
+} from '../i18n';
+
+interface Props {
+  lang: Locale;
+  dict: Dictionary;
+  slug?: string;
+}
+
+const { lang, dict, slug = '' } = Astro.props;
+
+const navLinks = [
+  { label: dict.nav.home, slug: '' },
+  { label: dict.nav.join, slug: 'hazte-socio' },
+  { label: dict.nav.extreme, slug: 'extreme-adeje-shooters', highlight: true },
+  { label: dict.nav.gallery, slug: 'galeria' },
+  { label: dict.nav.club, slug: 'club' },
+  { label: dict.nav.contact, slug: 'contacto' },
+];
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-50 bg-navy-950/96 backdrop-blur-md border-b border-ipsc-kraft/25 transition-shadow duration-300"
+>
+  <!-- Top Tactical Range Telemetry Ribbon (Desktop) -->
+  <div class="hidden md:block bg-black/55 border-b border-white/8 text-[11px] font-mono tracking-wider text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-7 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <span class="text-ipsc-kraft font-bold">C.D. AMJAL ADEJE · TENERIFE</span>
+        <span class="text-white/25">//</span>
+        <span>F.I.T.O. LA LAGUNA · 28.4955°N 16.3077°W</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="text-adeje-gold font-bold">DILIGENTIA · VIS · CELERITAS</span>
+        <span class="text-white/25">//</span>
+        <span>IPSC · HANDGUN · PCC · MINI RIFLE</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-18 sm:h-20 gap-3">
+      <!-- Brand with Real Official Club Crest -->
+      <a
+        href={localizedPath(lang)}
+        class="flex items-center gap-3 group shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-adeje-gold rounded-lg"
+      >
+        <img
+          src={assetPath('/images/real/logo-adeje-official.png')}
+          alt="Adeje Shooters Club"
+          width="46"
+          height="52"
+          class="w-10 h-12 sm:w-11 sm:h-13 object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-2"
+        />
+        <div class="leading-none">
+          <span class="block font-display font-bold text-lg sm:text-xl tracking-wider text-white uppercase">
+            Adeje Shooters
+          </span>
+          <span class="block font-mono text-[10px] font-bold tracking-[0.22em] text-ipsc-kraft uppercase mt-1">
+            Tenerife · IPSC Club
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Main navigation">
+        {navLinks.map((item) => {
+          const isActive = slug === item.slug;
+          return (
+            <a
+              href={localizedPath(lang, item.slug)}
+              class:list={[
+                'relative px-3.5 py-2 font-display text-sm font-semibold uppercase tracking-wider transition-all whitespace-nowrap group',
+                isActive
+                  ? 'text-adeje-gold'
+                  : item.highlight
+                    ? 'text-ipsc-kraft hover:text-adeje-gold'
+                    : 'text-slate-200 hover:text-white',
+              ]}
+            >
+              {item.label}
+              <span
+                class:list={[
+                  'absolute left-3 right-3 bottom-0 h-[2px] bg-adeje-gold transition-transform duration-300 origin-left',
+                  isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100',
+                ]}
+                aria-hidden="true"
+              ></span>
+            </a>
+          );
+        })}
+      </nav>
+
+      <!-- Desktop Flag Switcher + Theme Toggle + Chamfered CTA -->
+      <div class="hidden lg:flex items-center gap-2.5 shrink-0">
+        <div
+          class="flex items-center gap-1 bg-navy-900 border border-white/12 rounded-lg p-1"
+          role="group"
+          aria-label={dict.nav.languageLabel}
+        >
+          {LOCALES.map((loc) => (
+            <a
+              href={localizedPath(loc, slug)}
+              title={LOCALE_META[loc].nativeName}
+              aria-label={LOCALE_META[loc].nativeName}
+              aria-current={loc === lang ? 'true' : undefined}
+              class:list={[
+                'inline-flex items-center justify-center p-1.5 rounded-md transition-all duration-200',
+                loc === lang
+                  ? 'bg-adeje-gold/20 ring-2 ring-adeje-gold scale-105'
+                  : 'opacity-70 hover:opacity-100 hover:bg-white/10 hover:scale-105',
+              ]}
+            >
+              <FlagIcon lang={loc} class="w-6 h-4" />
+            </a>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          data-theme-toggle
+          title={dict.nav.themeToggleLabel}
+          aria-label={dict.nav.themeToggleLabel}
+          class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-navy-900 hover:bg-white/12 border border-white/12 text-adeje-gold transition-all duration-200 hover:scale-105 cursor-pointer"
+        >
+          <svg class="hidden dark:block w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+          </svg>
+          <svg class="block dark:hidden w-5 h-5 text-adeje-sky" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+        </button>
+
+        <a
+          href={localizedPath(lang, 'hazte-socio')}
+          class="btn-shimmer clip-ipsc inline-flex items-center justify-center px-5 py-2.5 bg-adeje-gold hover:bg-adeje-gold-dark text-navy-950 font-display font-bold text-sm uppercase tracking-wider shadow-md shadow-adeje-gold/25 transition-all hover:-translate-y-0.5 whitespace-nowrap"
+        >
+          {dict.nav.ctaJoin}
+        </a>
+      </div>
+
+      <!-- Mobile Right Controls: Theme Toggle + Flag Popover + Menu Button -->
+      <div class="flex lg:hidden items-center gap-2">
+        <button
+          type="button"
+          data-theme-toggle
+          title={dict.nav.themeToggleLabel}
+          aria-label={dict.nav.themeToggleLabel}
+          class="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-navy-900 border border-white/15 hover:border-adeje-gold/60 text-adeje-gold transition-colors cursor-pointer"
+        >
+          <svg class="hidden dark:block w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+          </svg>
+          <svg class="block dark:hidden w-5 h-5 text-adeje-sky" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+        </button>
+
+        <div class="relative" id="mobile-flag-wrapper">
+          <button
+            id="mobile-flag-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-label={dict.nav.languageLabel}
+            class="inline-flex items-center gap-1.5 px-2.5 h-11 rounded-lg bg-navy-900 border border-white/15 hover:border-adeje-gold/60 text-white transition-colors cursor-pointer"
+          >
+            <FlagIcon lang={lang} class="w-6 h-4" />
+            <svg class="w-3.5 h-3.5 text-slate-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+
+          <div
+            id="mobile-flag-popover"
+            class="hidden absolute right-0 mt-2 p-1.5 rounded-xl bg-navy-900 border border-ipsc-kraft/30 shadow-2xl grid grid-cols-5 gap-1.5 min-w-[210px] z-50"
+            role="menu"
+          >
+            {LOCALES.map((loc) => (
+              <a
+                href={localizedPath(loc, slug)}
+                role="menuitem"
+                title={LOCALE_META[loc].nativeName}
+                aria-label={LOCALE_META[loc].nativeName}
+                class:list={[
+                  'flex items-center justify-center p-2 rounded-lg transition-all',
+                  loc === lang
+                    ? 'bg-adeje-gold/20 ring-2 ring-adeje-gold'
+                    : 'hover:bg-white/10 opacity-80 hover:opacity-100',
+                ]}
+              >
+                <FlagIcon lang={loc} class="w-6 h-4" />
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label={dict.nav.menuLabel}
+          class="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-white/8 hover:bg-white/15 text-white transition-colors cursor-pointer"
+        >
+          <svg id="icon-hamburger" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    class="hidden lg:hidden bg-navy-900 border-t border-ipsc-kraft/25 shadow-2xl"
+  >
+    <div class="px-4 pt-3 pb-6 space-y-2">
+      {navLinks.map((item) => {
+        const isActive = slug === item.slug;
+        return (
+          <a
+            href={localizedPath(lang, item.slug)}
+            class:list={[
+              'block px-4 py-3 rounded-lg font-display text-lg uppercase tracking-wider font-semibold transition-colors',
+              isActive
+                ? 'bg-adeje-gold/15 text-adeje-gold border-l-4 border-adeje-gold'
+                : 'text-slate-100 hover:bg-white/8',
+            ]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+
+      <div class="pt-3 border-t border-white/10">
+        <p class="px-1 mb-2.5 text-xs font-mono font-semibold uppercase tracking-wider text-slate-400">
+          {dict.nav.languageLabel}
+        </p>
+        <div class="grid grid-cols-5 gap-2">
+          {LOCALES.map((loc) => (
+            <a
+              href={localizedPath(loc, slug)}
+              title={LOCALE_META[loc].nativeName}
+              aria-label={LOCALE_META[loc].nativeName}
+              class:list={[
+                'flex items-center justify-center py-2.5 rounded-lg transition-all',
+                loc === lang
+                  ? 'bg-adeje-gold/20 ring-2 ring-adeje-gold'
+                  : 'bg-navy-950/70 border border-white/10 hover:bg-white/10',
+              ]}
+            >
+              <FlagIcon lang={loc} class="w-7 h-5" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="pt-3">
+        <a
+          href={localizedPath(lang, 'hazte-socio')}
+          class="btn-shimmer clip-ipsc block w-full text-center py-3.5 bg-adeje-gold hover:bg-adeje-gold-dark text-navy-950 font-display font-bold text-base uppercase tracking-wider"
+        >
+          {dict.nav.ctaJoin}
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    const toggleBtn = document.getElementById('mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-nav-drawer');
+    const iconOpen = document.getElementById('icon-hamburger');
+    const iconClose = document.getElementById('icon-close');
+
+    const flagToggle = document.getElementById('mobile-flag-toggle');
+    const flagPopover = document.getElementById('mobile-flag-popover');
+    const flagWrapper = document.getElementById('mobile-flag-wrapper');
+
+    if (toggleBtn && drawer) {
+      toggleBtn.addEventListener('click', () => {
+        flagPopover?.classList.add('hidden');
+        flagToggle?.setAttribute('aria-expanded', 'false');
+        const isHidden = drawer.classList.toggle('hidden');
+        toggleBtn.setAttribute('aria-expanded', String(!isHidden));
+        iconOpen?.classList.toggle('hidden', !isHidden);
+        iconClose?.classList.toggle('hidden', isHidden);
+      });
+    }
+
+    if (flagToggle && flagPopover) {
+      flagToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = flagPopover.classList.toggle('hidden');
+        flagToggle.setAttribute('aria-expanded', String(!isHidden));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (flagWrapper && !flagWrapper.contains(e.target)) {
+          flagPopover.classList.add('hidden');
+          flagToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          flagPopover.classList.add('hidden');
+          flagToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+  })();
+</script>

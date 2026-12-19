@@ -1,0 +1,63 @@
+---
+import type { Locale } from '../i18n';
+
+interface Props {
+  lang: Locale;
+  class?: string;
+}
+
+const { lang, class: className = 'w-6 h-4' } = Astro.props;
+---
+
+<span
+  class:list={[
+    'inline-flex items-center justify-center overflow-hidden rounded-[3px] shadow-xs ring-1 ring-black/15 shrink-0',
+    className,
+  ]}
+  aria-hidden="true"
+>
+  {lang === 'es' && (
+    <svg viewBox="0 0 24 16" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+      <rect width="24" height="16" fill="#AA151B" />
+      <rect y="4" width="24" height="8" fill="#F1BF00" />
+      <!-- Stylized coat of arms -->
+      <rect x="5.2" y="5.8" width="3.2" height="4.2" rx="0.8" fill="#AA151B" />
+      <rect x="6.1" y="6.6" width="1.4" height="2.4" fill="#F1BF00" />
+      <rect x="5.5" y="4.9" width="2.6" height="0.8" rx="0.3" fill="#B8860B" />
+    </svg>
+  )}
+
+  {lang === 'en' && (
+    <svg viewBox="0 0 24 16" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+      <rect width="24" height="16" fill="#012169" />
+      <path d="M0 0L24 16M24 0L0 16" stroke="#FFFFFF" stroke-width="3.2" />
+      <path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.6" />
+      <path d="M12 0V16M0 8H24" stroke="#FFFFFF" stroke-width="4.8" />
+      <path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="2.6" />
+    </svg>
+  )}
+
+  {lang === 'nl' && (
+    <svg viewBox="0 0 24 16" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+      <rect width="24" height="5.34" fill="#AE1C28" />
+      <rect y="5.33" width="24" height="5.34" fill="#FFFFFF" />
+      <rect y="10.66" width="24" height="5.34" fill="#21468B" />
+    </svg>
+  )}
+
+  {lang === 'de' && (
+    <svg viewBox="0 0 24 16" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+      <rect width="24" height="5.34" fill="#111111" />
+      <rect y="5.33" width="24" height="5.34" fill="#DD0000" />
+      <rect y="10.66" width="24" height="5.34" fill="#FFCE00" />
+    </svg>
+  )}
+
+  {lang === 'ru' && (
+    <svg viewBox="0 0 24 16" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+      <rect width="24" height="5.34" fill="#FFFFFF" />
+      <rect y="5.33" width="24" height="5.34" fill="#0039A6" />
+      <rect y="10.66" width="24" height="5.34" fill="#D52B1E" />
+    </svg>
+  )}
+</span>

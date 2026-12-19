@@ -1,0 +1,716 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import {
+  CLUB_INFO,
+  EXTREME_DIVISIONS,
+  EXTREME_EDITIONS,
+  EXTREME_POSTERS,
+  SPONSORS,
+} from '../../data/club';
+import {
+  assetPath,
+  getDictionary,
+  getLocaleStaticPaths,
+  localizedPath,
+  type Locale,
+} from '../../i18n';
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+const lang = Astro.params.lang as Locale;
+const dict = getDictionary(lang);
+
+const upcoming = EXTREME_EDITIONS.find((e) => e.status === 'upcoming')!;
+const archived = EXTREME_EDITIONS.filter((e) => e.status === 'archived');
+
+const mainPosters = EXTREME_POSTERS.slice(0, 3);
+const sponsorPosters = EXTREME_POSTERS.slice(3);
+---
+
+<BaseLayout
+  lang={lang}
+  dict={dict}
+  title={dict.meta.pages.extreme.title}
+  description={dict.meta.pages.extreme.description}
+  slug="extreme-adeje-shooters"
+  ogImage="/images/posters/v-extreme-2026.jpg"
+>
+  <!-- CHAMPIONSHIP MASTHEAD + LARGE OFFICIAL POSTERS IN FIRST POSITION -->
+  <section class="relative overflow-hidden bg-navy-950 text-white bg-range-grid border-b border-ipsc-kraft/30">
+    <div class="absolute inset-0">
+      <img
+        src={assetPath('/images/real/extreme-iv-01.jpg')}
+        alt=""
+        class="w-full h-full object-cover opacity-15"
+        loading="eager"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-navy-950/92 via-navy-950/95 to-navy-950"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-16 sm:pb-20">
+      <!-- Compact Championship Title Bar -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-white/10">
+        <div class="space-y-3 max-w-3xl">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 bg-ipsc-kraft/20 border border-ipsc-kraft/50 text-ipsc-kraft font-mono text-xs font-bold uppercase tracking-widest">
+            <span class="w-2 h-2 rounded-full bg-adeje-gold animate-pulse"></span>
+            {dict.extreme.badge}
+          </span>
+          <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-[0.98]">
+            {dict.extreme.title}
+          </h1>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+            {dict.extreme.subtitle}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a
+            href="#vi-extreme-2027"
+            class="btn-shimmer clip-ipsc inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-adeje-gold hover:bg-adeje-gold-dark text-navy-950 font-display font-bold text-sm uppercase tracking-wider shadow-lg transition-all hover:-translate-y-0.5"
+          >
+            {dict.extreme.upcomingTag} ↓
+          </a>
+          <a
+            href="#extreme-notify-form"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-white/10 hover:bg-white/18 border border-white/20 text-white font-display font-semibold text-sm uppercase tracking-wider transition-colors"
+          >
+            {dict.extreme.ctaNotify}
+          </a>
+        </div>
+      </div>
+
+      <!-- FIRST POSITION: LARGE OFFICIAL COMPETITION POSTERS -->
+      <div class="pt-10 sm:pt-12 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-adeje-gold">
+              ARCHIVE // POSTERS
+            </p>
+            <h2 class="mt-1 font-display font-bold text-2xl sm:text-4xl uppercase tracking-wide text-white">
+              {dict.extreme.postersTitle}
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 max-w-md">
+            {dict.extreme.postersSubtitle}
+          </p>
+        </div>
+
+        <!-- Main 3 Large Championship Posters (Full Uncropped Display) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
+          {mainPosters.map((poster, idx) => {
+            const posterSrc = assetPath(lang === 'es' && poster.srcEs ? poster.srcEs : poster.src);
+            return (
+              <figure
+                data-reveal="zoom"
+                data-reveal-delay={String(idx * 90)}
+                class="tactical-frame card-dynamic group rounded-xl overflow-hidden bg-navy-900 border border-ipsc-kraft/40 shadow-2xl shadow-black/50 flex flex-col"
+              >
+                <button
+                  type="button"
+                  data-open-poster
+                  data-poster-gallery-item
+                  data-poster-src={posterSrc}
+                  data-poster-title={poster.titles[lang]}
+                  data-poster-sub={poster.subtitles[lang]}
+                  class="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-adeje-gold cursor-zoom-in flex-1 flex flex-col"
+                >
+                  <div class="relative w-full bg-black/70 overflow-hidden">
+                    <img
+                      src={posterSrc}
+                      alt={poster.titles[lang]}
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      class="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                    <span class="absolute top-3 left-3 px-3 py-1 bg-navy-950/90 border border-adeje-gold/50 text-adeje-gold font-mono text-xs font-bold tracking-wider">
+                      {poster.year}
+                    </span>
+                    <div class="absolute inset-0 bg-navy-950/0 group-hover:bg-navy-950/35 transition-colors flex items-center justify-center">
+                      <span class="clip-ipsc px-5 py-2.5 bg-adeje-gold text-navy-950 font-display font-bold text-sm uppercase tracking-wider opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all shadow-xl">
+                        {dict.extreme.viewPosterLabel} ⤢
+                      </span>
+                    </div>
+                  </div>
+                  <figcaption class="p-4 sm:p-5 bg-navy-900 border-t border-white/10 space-y-1">
+                    <p class="font-display font-bold text-lg sm:text-xl uppercase tracking-wide text-white group-hover:text-adeje-gold transition-colors">
+                      {poster.titles[lang]}
+                    </p>
+                    <p class="font-mono text-xs text-ipsc-kraft">
+                      {poster.subtitles[lang]}
+                    </p>
+                  </figcaption>
+                </button>
+              </figure>
+            );
+          })}
+        </div>
+
+        <!-- Secondary Row: Large Official Sponsors Posters -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-7 max-w-4xl mx-auto pt-2">
+          {sponsorPosters.map((poster, idx) => {
+            const spSrc = assetPath(poster.src);
+            return (
+            <figure
+              data-reveal="zoom"
+              data-reveal-delay={String(idx * 100)}
+              class="card-dynamic group rounded-xl overflow-hidden bg-navy-900 border border-white/15 hover:border-adeje-gold/50 shadow-xl flex flex-col"
+            >
+              <button
+                type="button"
+                data-open-poster
+                data-poster-gallery-item
+                data-poster-src={spSrc}
+                data-poster-title={poster.titles[lang]}
+                data-poster-sub={poster.subtitles[lang]}
+                class="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-adeje-gold cursor-zoom-in flex-1 flex flex-col"
+              >
+                <div class="relative w-full aspect-[4/4.6] bg-navy-950 overflow-hidden flex items-center justify-center p-2">
+                  <img
+                    src={spSrc}
+                    alt={poster.titles[lang]}
+                    loading="lazy"
+                    class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                  <span class="absolute top-3 left-3 px-2.5 py-0.5 bg-navy-950/90 border border-white/20 text-adeje-gold font-mono text-xs font-bold">
+                    {poster.year}
+                  </span>
+                </div>
+                <figcaption class="p-4 bg-navy-900 border-t border-white/10 flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-display font-bold text-base sm:text-lg uppercase text-white group-hover:text-adeje-gold transition-colors">
+                      {poster.titles[lang]}
+                    </p>
+                    <p class="text-xs text-slate-400">{poster.subtitles[lang]}</p>
+                  </div>
+                  <span class="text-xs font-mono font-bold text-adeje-gold uppercase shrink-0">
+                    {dict.extreme.viewPosterLabel} ⤢
+                  </span>
+                </figcaption>
+              </button>
+            </figure>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+    <div class="hazard-stripe w-full"></div>
+  </section>
+
+  <!-- NEXT EDITION: VI EXTREME ADEJE SHOOTERS (2027) -->
+  <section id="vi-extreme-2027" class="py-16 sm:py-20 bg-paper-100 dark:bg-navy-950 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div
+        data-reveal
+        class="card-spotlight clip-cut-tr bg-navy-950 dark:bg-navy-900 text-white border border-ipsc-kraft/40 p-7 sm:p-10 lg:p-12 shadow-2xl"
+      >
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="clip-ipsc px-4 py-1 bg-adeje-gold text-navy-950 font-display font-bold text-xs uppercase tracking-wider">
+                {dict.extreme.upcomingTag}
+              </span>
+              <span class="font-mono text-xs font-bold text-ipsc-kraft uppercase tracking-widest">
+                {upcoming.level} · TENERIFE
+              </span>
+            </div>
+            <h2 class="font-display font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white">
+              {upcoming.name}
+            </h2>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              {dict.extreme.upcomingNote}
+            </p>
+            <div class="pt-2">
+              <a
+                href="#extreme-notify-form"
+                class="btn-shimmer clip-ipsc inline-flex items-center gap-2 px-6 py-3.5 bg-adeje-gold hover:bg-adeje-gold-dark text-navy-950 font-display font-bold text-sm uppercase tracking-wider transition-all hover:-translate-y-0.5"
+              >
+                {dict.extreme.ctaNotify} ↓
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-4">
+            <dl class="grid grid-cols-2 gap-3.5 text-sm">
+              <div class="rounded-lg bg-white/5 border border-white/10 p-4">
+                <dt class="font-mono text-[11px] uppercase tracking-wider text-ipsc-kraft">
+                  {dict.extreme.specsLabels.dates}
+                </dt>
+                <dd class="mt-1.5 font-display font-bold text-lg text-white">{upcoming.dates[lang]}</dd>
+              </div>
+              <div class="rounded-lg bg-white/5 border border-white/10 p-4">
+                <dt class="font-mono text-[11px] uppercase tracking-wider text-ipsc-kraft">
+                  {dict.extreme.specsLabels.stages}
+                </dt>
+                <dd class="mt-1.5 font-display font-bold text-lg text-adeje-gold">{upcoming.stages}</dd>
+              </div>
+              <div class="rounded-lg bg-white/5 border border-white/10 p-4">
+                <dt class="font-mono text-[11px] uppercase tracking-wider text-ipsc-kraft">
+                  {dict.extreme.specsLabels.minRounds}
+                </dt>
+                <dd class="mt-1.5 font-display font-bold text-lg text-white">{upcoming.minRounds}</dd>
+              </div>
+              <div class="rounded-lg bg-white/5 border border-white/10 p-4">
+                <dt class="font-mono text-[11px] uppercase tracking-wider text-ipsc-kraft">
+                  {dict.extreme.specsLabels.fee}
+                </dt>
+                <dd class="mt-1.5 font-display font-bold text-lg text-white">{upcoming.fee}</dd>
+              </div>
+            </dl>
+
+            {upcoming.warmup && (
+              <div class="rounded-lg bg-adeje-sky/10 border border-adeje-sky/30 p-4 text-xs sm:text-sm">
+                <p class="font-display font-bold text-base uppercase text-adeje-sky tracking-wide">
+                  {dict.extreme.specsLabels.warmup}: {upcoming.warmup.name}
+                </p>
+                <p class="font-mono text-xs text-slate-200 mt-1">
+                  {upcoming.warmup.dates[lang]} · {upcoming.warmup.level} · {upcoming.warmup.stages}
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIVISIONS & OPERATIONAL RULES -->
+  <section class="py-16 sm:py-20 bg-paper-50 dark:bg-navy-900/70 border-y border-paper-200 dark:border-white/10 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div data-reveal>
+        <p class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-ipsc-kraft-dark dark:text-ipsc-kraft">
+          DIVISIONS // IPSC OFFICIAL
+        </p>
+        <h2 class="mt-1 font-display font-bold text-3xl sm:text-4xl uppercase text-navy-950 dark:text-white">
+          {dict.extreme.divisionsTitle}
+        </h2>
+        <p class="mt-2 text-base text-slate-600 dark:text-slate-300 max-w-3xl">
+          {dict.extreme.divisionsSubtitle}
+        </p>
+
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="card-dynamic clip-cut-tr border border-paper-200 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm hover:shadow-lg" data-reveal data-reveal-delay="0">
+            <h3 class="font-display font-bold text-xl uppercase text-navy-950 dark:text-white">
+              {dict.extreme.divisionGroups.handgun}
+            </h3>
+            <div class="mt-4 flex flex-wrap gap-2">
+              {EXTREME_DIVISIONS.handgun.map((div) => (
+                <span class="px-3 py-1 rounded bg-paper-100 dark:bg-navy-950 border border-paper-200 dark:border-white/15 font-mono text-xs font-bold text-navy-900 dark:text-slate-100">
+                  {div}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div class="card-dynamic clip-cut-tr border border-paper-200 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm hover:shadow-lg" data-reveal data-reveal-delay="90">
+            <h3 class="font-display font-bold text-xl uppercase text-navy-950 dark:text-white">
+              {dict.extreme.divisionGroups.pcc}
+            </h3>
+            <div class="mt-4 flex flex-wrap gap-2">
+              {EXTREME_DIVISIONS.pcc.map((div) => (
+                <span class="px-3 py-1 rounded bg-paper-100 dark:bg-navy-950 border border-paper-200 dark:border-white/15 font-mono text-xs font-bold text-navy-900 dark:text-slate-100">
+                  {div}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div class="card-dynamic clip-cut-tr border border-paper-200 dark:border-white/10 bg-white dark:bg-navy-900 p-6 shadow-sm hover:shadow-lg" data-reveal data-reveal-delay="180">
+            <h3 class="font-display font-bold text-xl uppercase text-navy-950 dark:text-white">
+              {dict.extreme.divisionGroups.miniRifle}
+            </h3>
+            <div class="mt-4 flex flex-wrap gap-2">
+              {EXTREME_DIVISIONS.miniRifle.map((div) => (
+                <span class="px-3 py-1 rounded bg-paper-100 dark:bg-navy-950 border border-paper-200 dark:border-white/15 font-mono text-xs font-bold text-navy-900 dark:text-slate-100">
+                  {div}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rules + Ammo Warning -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div data-reveal="left" class="card-spotlight lg:col-span-7 rounded-xl bg-navy-950 dark:bg-navy-900 border border-ipsc-kraft/30 text-white p-6 sm:p-8 space-y-4">
+          <h3 class="font-display font-bold text-2xl uppercase text-adeje-gold">
+            {dict.extreme.rulesAlertTitle}
+          </h3>
+          <ul class="space-y-2.5 text-sm sm:text-base text-slate-200">
+            {dict.extreme.rulesAlertPoints.map((pt) => (
+              <li class="flex items-start gap-2.5">
+                <span class="text-adeje-gold font-black mt-0.5">▸</span>
+                <span>{pt}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div data-reveal="right" class="lg:col-span-5 rounded-xl bg-red-50 dark:bg-red-950/50 border-2 border-red-300 dark:border-red-500/45 p-6 sm:p-8 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <span class="inline-block px-3 py-1 bg-red-600 text-white font-mono text-xs font-bold uppercase tracking-wider">
+              INFO LEGAL
+            </span>
+            <h3 class="font-display font-bold text-2xl uppercase text-red-900 dark:text-red-200">
+              {dict.extreme.ammoWarningTitle}
+            </h3>
+            <p class="text-sm text-red-950/90 dark:text-red-100/90 leading-relaxed">
+              {dict.extreme.ammoWarningText}
+            </p>
+          </div>
+          <p class="pt-3 border-t border-red-200 dark:border-red-500/30 font-mono text-xs sm:text-sm font-bold text-red-900 dark:text-red-200">
+            {dict.extreme.ammoCalibers}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TENERIFE LOGISTICS -->
+  <section class="py-16 bg-paper-100 dark:bg-navy-950 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl" data-reveal>
+        <p class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-ipsc-kraft-dark dark:text-ipsc-kraft">
+          LOGISTICS // TENERIFE
+        </p>
+        <h2 class="mt-1 font-display font-bold text-3xl sm:text-4xl uppercase text-navy-950 dark:text-white">
+          {dict.extreme.logisticsTitle}
+        </h2>
+        <p class="mt-2 text-base text-slate-600 dark:text-slate-300">{dict.extreme.logisticsSubtitle}</p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {dict.extreme.logisticsCards.map((card, i) => (
+          <div
+            data-reveal
+            data-reveal-delay={String(i * 80)}
+            class="card-dynamic clip-cut-tr bg-white dark:bg-navy-900 border border-paper-200 dark:border-white/10 p-6 shadow-sm hover:shadow-lg"
+          >
+            <span class="inline-flex px-2.5 py-1 bg-navy-950 dark:bg-adeje-gold text-adeje-gold dark:text-navy-950 font-mono font-bold text-xs mb-4">
+              0{i + 1}
+            </span>
+            <h3 class="font-display font-bold text-xl uppercase text-navy-950 dark:text-white">{card.title}</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{card.text}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-3" data-reveal>
+        <a
+          href={CLUB_INFO.range.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="clip-ipsc inline-flex items-center gap-2 px-5 py-3 bg-navy-950 dark:bg-adeje-gold hover:bg-navy-800 dark:hover:bg-adeje-gold-dark text-white dark:text-navy-950 font-display font-bold text-xs uppercase tracking-wider transition-all hover:-translate-y-0.5"
+        >
+          Google Maps · F.I.T.O. La Laguna ↗
+        </a>
+        <a
+          href={localizedPath(lang, 'galeria')}
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white dark:bg-navy-900 hover:bg-paper-50 dark:hover:bg-white/10 border border-paper-200 dark:border-white/15 text-navy-950 dark:text-white font-display font-bold text-xs uppercase tracking-wider transition-all hover:-translate-y-0.5"
+        >
+          {dict.nav.gallery} →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAST EDITIONS TECHNICAL ARCHIVE -->
+  <section id="archive" class="py-16 bg-paper-50 dark:bg-navy-900/70 border-y border-paper-200 dark:border-white/10 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl" data-reveal>
+        <p class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-ipsc-kraft-dark dark:text-ipsc-kraft">
+          RESULTS &amp; HISTORY
+        </p>
+        <h2 class="mt-1 font-display font-bold text-3xl sm:text-4xl uppercase text-navy-950 dark:text-white">
+          {dict.extreme.archiveTitle}
+        </h2>
+        <p class="mt-2 text-base text-slate-600 dark:text-slate-300">{dict.extreme.archiveSubtitle}</p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {archived.map((ed, idx) => (
+          <article
+            data-reveal
+            data-reveal-delay={String(idx * 100)}
+            class="card-dynamic clip-cut-tr border border-ipsc-kraft/35 bg-kraft-accent p-6 sm:p-8 flex flex-col justify-between gap-5 hover:shadow-xl"
+          >
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-3 py-1 bg-navy-950 dark:bg-adeje-gold text-adeje-gold dark:text-navy-950 font-mono font-bold text-xs uppercase tracking-wider">
+                  {ed.year} · {ed.level}
+                </span>
+                <span class="font-mono text-xs font-bold text-slate-700 dark:text-slate-300">{ed.dates[lang]}</span>
+              </div>
+
+              <h3 class="font-display font-bold text-2xl sm:text-3xl uppercase text-navy-950 dark:text-white">{ed.name}</h3>
+
+              <div class="grid grid-cols-3 gap-2.5 text-center">
+                <div class="rounded-lg bg-white/95 dark:bg-navy-950/90 border border-paper-200 dark:border-white/10 p-3">
+                  <p class="font-mono text-[10px] uppercase text-slate-500 dark:text-slate-400">
+                    {dict.extreme.specsLabels.stages}
+                  </p>
+                  <p class="mt-1 font-display font-bold text-base text-navy-950 dark:text-white">
+                    {ed.stages}
+                  </p>
+                </div>
+                <div class="rounded-lg bg-white/95 dark:bg-navy-950/90 border border-paper-200 dark:border-white/10 p-3">
+                  <p class="font-mono text-[10px] uppercase text-slate-500 dark:text-slate-400">
+                    {dict.extreme.specsLabels.minRounds}
+                  </p>
+                  <p class="mt-1 font-display font-bold text-base text-navy-950 dark:text-white">
+                    {ed.minRounds}
+                  </p>
+                </div>
+                <div class="rounded-lg bg-white/95 dark:bg-navy-950/90 border border-paper-200 dark:border-white/10 p-3">
+                  <p class="font-mono text-[10px] uppercase text-slate-500 dark:text-slate-400">
+                    {dict.extreme.specsLabels.fee}
+                  </p>
+                  <p class="mt-1 font-display font-bold text-base text-navy-950 dark:text-white">
+                    {ed.fee}
+                  </p>
+                </div>
+              </div>
+
+              {ed.warmup && (
+                <div class="rounded-lg bg-white/90 dark:bg-navy-950/80 border border-paper-200 dark:border-white/10 p-3.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                  <p class="font-display font-bold uppercase text-navy-950 dark:text-white">
+                    {ed.warmup.name} ({ed.warmup.level})
+                  </p>
+                  <p class="mt-1 font-mono text-xs">
+                    {ed.warmup.dates[lang]} · {ed.warmup.stages} · {ed.warmup.minRounds}
+                    {ed.warmup.fee ? ` · ${ed.warmup.fee}` : ''}
+                  </p>
+                </div>
+              )}
+            </div>
+
+            <div class="flex flex-wrap gap-2.5 pt-3 border-t border-ipsc-kraft/25">
+              {ed.poster && (
+                <button
+                  type="button"
+                  data-open-poster
+                  data-poster-src={assetPath(ed.poster)}
+                  data-poster-title={ed.name}
+                  data-poster-sub={`${ed.dates[lang]} · ${ed.level} · ${ed.stages}`}
+                  class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-adeje-gold hover:bg-adeje-gold-dark text-navy-950 font-display font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                >
+                  {dict.extreme.viewPosterLabel} ⤢
+                </button>
+              )}
+              {ed.registrationUrl && (
+                <a
+                  href={ed.registrationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-navy-950 dark:bg-white/12 hover:bg-navy-800 dark:hover:bg-white/20 text-white font-display font-bold text-xs uppercase tracking-wider transition-colors"
+                >
+                  {dict.extreme.archiveRegisterLabel} ↗
+                </a>
+              )}
+              {ed.albumUrl && (
+                <a
+                  href={ed.albumUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-white dark:bg-navy-950 hover:bg-paper-100 dark:hover:bg-white/10 border border-paper-200 dark:border-white/15 text-navy-950 dark:text-white font-display font-bold text-xs uppercase tracking-wider transition-colors"
+                >
+                  {dict.extreme.archivePhotosLabel} ↗
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SPONSORS & SPONSORSHIP CTA -->
+  <section class="py-16 bg-paper-100 dark:bg-navy-950 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="text-center" data-reveal>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl uppercase text-navy-950 dark:text-white">
+          {dict.extreme.sponsorsTitle}
+        </h2>
+        <div class="mt-6 flex flex-wrap justify-center gap-2.5 sm:gap-3">
+          {SPONSORS.map((s) => (
+            <span
+              class:list={[
+                'px-4 py-2 rounded font-mono text-xs sm:text-sm font-bold border transition-transform duration-200 hover:-translate-y-0.5',
+                s.tier === 'institutional'
+                  ? 'bg-navy-950 dark:bg-adeje-gold text-white dark:text-navy-950 border-navy-950 dark:border-adeje-gold'
+                  : 'bg-white dark:bg-navy-900 text-slate-800 dark:text-slate-200 border-paper-200 dark:border-white/15 hover:border-ipsc-kraft',
+              ]}
+            >
+              {s.name}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div
+        data-reveal
+        class="card-spotlight clip-cut-tr bg-navy-950 dark:bg-navy-900 border border-ipsc-kraft/30 text-white p-7 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6"
+      >
+        <div class="space-y-2 max-w-2xl">
+          <h3 class="font-display font-bold text-2xl sm:text-3xl uppercase text-adeje-gold">
+            {dict.extreme.sponsorCtaTitle}
+          </h3>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            {dict.extreme.sponsorCtaText}
+          </p>
+        </div>
+        <a
+          href="#extreme-notify-form"
+          class="btn-shimmer clip-ipsc inline-flex items-center justify-center px-6 py-3.5 bg-adeje-gold hover:bg-adeje-gold-dark text-navy-950 font-display font-bold text-sm uppercase tracking-wider shrink-0 transition-all hover:-translate-y-0.5"
+        >
+          {dict.extreme.sponsorCtaButton}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTIFY / EXTREME INQUIRY FORM -->
+  <section id="extreme-notify-form" class="py-16 sm:py-20 bg-paper-50 dark:bg-navy-900/60 border-t border-paper-200 dark:border-white/10 transition-colors">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8" data-reveal>
+      <ContactForm
+        lang={lang}
+        dict={dict}
+        defaultTopic="extremeMatch"
+        formId="extreme-contact-form"
+      />
+    </div>
+  </section>
+
+  <!-- Fullscreen Poster Lightbox -->
+  <div
+    id="poster-lightbox"
+    class="fixed inset-0 z-[100] hidden bg-navy-950/96 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-8"
+    role="dialog"
+    aria-modal="true"
+    aria-label={dict.extreme.postersTitle}
+  >
+    <button
+      id="poster-lb-close"
+      type="button"
+      aria-label={dict.gallery.closeLightbox}
+      class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-adeje-gold hover:text-navy-950 text-white text-xl font-bold flex items-center justify-center transition-colors cursor-pointer"
+    >
+      ✕
+    </button>
+
+    <button
+      id="poster-lb-prev"
+      type="button"
+      aria-label={dict.gallery.prevPhoto}
+      class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-adeje-gold hover:text-navy-950 text-white text-xl font-bold flex items-center justify-center transition-colors cursor-pointer"
+    >
+      ‹
+    </button>
+
+    <button
+      id="poster-lb-next"
+      type="button"
+      aria-label={dict.gallery.nextPhoto}
+      class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-adeje-gold hover:text-navy-950 text-white text-xl font-bold flex items-center justify-center transition-colors cursor-pointer"
+    >
+      ›
+    </button>
+
+    <div class="max-w-4xl w-full flex flex-col items-center gap-3.5">
+      <img
+        id="poster-lb-img"
+        src=""
+        alt=""
+        class="max-h-[82vh] w-auto max-w-full rounded-xl shadow-2xl object-contain border border-ipsc-kraft/40"
+      />
+      <div class="text-center space-y-1 px-4">
+        <p id="poster-lb-title" class="font-display font-bold text-lg sm:text-xl uppercase text-white"></p>
+        <p id="poster-lb-sub" class="font-mono text-xs sm:text-sm text-ipsc-kraft"></p>
+        <p id="poster-lb-counter" class="font-mono text-xs font-bold text-adeje-gold tracking-wider"></p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const lightbox = document.getElementById('poster-lightbox');
+    const lbImg = document.getElementById('poster-lb-img');
+    const lbTitle = document.getElementById('poster-lb-title');
+    const lbSub = document.getElementById('poster-lb-sub');
+    const lbCounter = document.getElementById('poster-lb-counter');
+    const lbClose = document.getElementById('poster-lb-close');
+    const lbPrev = document.getElementById('poster-lb-prev');
+    const lbNext = document.getElementById('poster-lb-next');
+
+    const galleryItems = Array.from(document.querySelectorAll('[data-poster-gallery-item]')).map((el) => ({
+      src: el.getAttribute('data-poster-src') || '',
+      title: el.getAttribute('data-poster-title') || '',
+      sub: el.getAttribute('data-poster-sub') || '',
+    }));
+
+    let currentIdx = 0;
+    let touchStartX = 0;
+
+    function showPoster(idx) {
+      if (!galleryItems.length) return;
+      currentIdx = (idx + galleryItems.length) % galleryItems.length;
+      const item = galleryItems[currentIdx];
+      if (lbImg) {
+        lbImg.classList.remove('animate-lightbox-pop');
+        void lbImg.offsetWidth;
+        lbImg.src = item.src;
+        lbImg.alt = item.title;
+        lbImg.classList.add('animate-lightbox-pop');
+      }
+      if (lbTitle) lbTitle.textContent = item.title;
+      if (lbSub) lbSub.textContent = item.sub;
+      if (lbCounter) lbCounter.textContent = `${currentIdx + 1} / ${galleryItems.length}`;
+    }
+
+    function openPosterBySrc(src) {
+      const found = galleryItems.findIndex((item) => item.src === src);
+      showPoster(found >= 0 ? found : 0);
+      lightbox?.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePoster() {
+      lightbox?.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('[data-open-poster]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.getAttribute('data-poster-src') || '';
+        openPosterBySrc(src);
+      });
+    });
+
+    lbClose?.addEventListener('click', closePoster);
+    lbPrev?.addEventListener('click', () => showPoster(currentIdx - 1));
+    lbNext?.addEventListener('click', () => showPoster(currentIdx + 1));
+
+    lightbox?.addEventListener('click', (e) => {
+      if (e.target === lightbox) closePoster();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox || lightbox.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closePoster();
+      if (e.key === 'ArrowLeft') showPoster(currentIdx - 1);
+      if (e.key === 'ArrowRight') showPoster(currentIdx + 1);
+    });
+
+    lightbox?.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+    lightbox?.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        showPoster(diff > 0 ? currentIdx - 1 : currentIdx + 1);
+      }
+    });
+  })();
+</script>

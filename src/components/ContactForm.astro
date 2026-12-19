@@ -1,0 +1,283 @@
+---
+import FlagIcon from './FlagIcon.astro';
+import { CLUB_INFO } from '../data/club';
+import {
+  LOCALES,
+  LOCALE_META,
+  localizedPath,
+  type Locale,
+  type Dictionary,
+} from '../i18n';
+
+interface Props {
+  lang: Locale;
+  dict: Dictionary;
+  defaultTopic?: keyof Dictionary['form']['topics'];
+  formId?: string;
+}
+
+const { lang, dict, defaultTopic = 'joinBeginner', formId = 'club-contact-form' } = Astro.props;
+const topicEntries = Object.entries(dict.form.topics) as [keyof Dictionary['form']['topics'], string][];
+---
+
+<div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-white/10 shadow-xl shadow-slate-900/5 dark:shadow-black/30 p-6 sm:p-8 transition-colors">
+  <div class="mb-6">
+    <h3 class="font-display font-extrabold text-xl sm:text-2xl text-navy-950 dark:text-white">
+      {dict.form.title}
+    </h3>
+    <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300">{dict.form.subtitle}</p>
+  </div>
+
+  <form
+    id={formId}
+    data-endpoint={CLUB_INFO.formEndpoint}
+    data-club-email={CLUB_INFO.email}
+    data-sending={dict.form.sendingText}
+    data-submit={dict.form.submitButton}
+    class="space-y-5"
+    novalidate
+  >
+    <!-- Honeypot anti-spam -->
+    <div class="hidden" aria-hidden="true">
+      <label>
+        Website
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+      </label>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label for={`${formId}-name`} class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+          {dict.form.nameLabel} *
+        </label>
+        <input
+          id={`${formId}-name`}
+          name="name"
+          type="text"
+          required
+          placeholder={dict.form.namePlaceholder}
+          class="w-full rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-navy-950 px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-adeje-blue dark:focus:border-adeje-gold focus:ring-2 focus:ring-adeje-blue/20 dark:focus:ring-adeje-gold/25 focus:outline-none transition-colors"
+        />
+      </div>
+
+      <div>
+        <label for={`${formId}-email`} class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+          {dict.form.emailLabel} *
+        </label>
+        <input
+          id={`${formId}-email`}
+          name="email"
+          type="email"
+          required
+          placeholder={dict.form.emailPlaceholder}
+          class="w-full rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-navy-950 px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-adeje-blue dark:focus:border-adeje-gold focus:ring-2 focus:ring-adeje-blue/20 dark:focus:ring-adeje-gold/25 focus:outline-none transition-colors"
+        />
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+      <div>
+        <label for={`${formId}-topic`} class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+          {dict.form.topicLabel} *
+        </label>
+        <select
+          id={`${formId}-topic`}
+          name="topic"
+          required
+          class="w-full rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-navy-950 px-4 py-3 text-sm text-slate-900 dark:text-white focus:border-adeje-blue dark:focus:border-adeje-gold focus:ring-2 focus:ring-adeje-blue/20 dark:focus:ring-adeje-gold/25 focus:outline-none transition-colors"
+        >
+          {topicEntries.map(([key, label]) => (
+            <option value={label} selected={key === defaultTopic} class="dark:bg-navy-950">
+              {label}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <!-- Visual Flag Radio Selector for Preferred Reply Language -->
+      <fieldset>
+        <legend class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+          {dict.form.languageLabel}
+        </legend>
+        <div class="grid grid-cols-5 gap-2">
+          {LOCALES.map((loc) => (
+            <label
+              title={LOCALE_META[loc].nativeName}
+              aria-label={LOCALE_META[loc].nativeName}
+              class="relative cursor-pointer"
+            >
+              <input
+                type="radio"
+                name="replyLanguage"
+                value={LOCALE_META[loc].nativeName}
+                checked={loc === lang}
+                class="peer sr-only"
+              />
+              <span class="flex items-center justify-center py-2.5 rounded-xl border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-navy-950 peer-checked:bg-navy-950 dark:peer-checked:bg-adeje-gold/20 peer-checked:border-adeje-gold peer-checked:ring-2 peer-checked:ring-adeje-gold/70 hover:bg-slate-100 dark:hover:bg-white/10 transition-all duration-200 peer-checked:scale-105">
+                <FlagIcon lang={loc} class="w-7 h-5" />
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </div>
+
+    <div>
+      <label for={`${formId}-message`} class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+        {dict.form.messageLabel} *
+      </label>
+      <textarea
+        id={`${formId}-message`}
+        name="message"
+        rows="4"
+        required
+        placeholder={dict.form.messagePlaceholder}
+        class="w-full rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-navy-950 px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-adeje-blue dark:focus:border-adeje-gold focus:ring-2 focus:ring-adeje-blue/20 dark:focus:ring-adeje-gold/25 focus:outline-none resize-y transition-colors"
+      ></textarea>
+    </div>
+
+    <div class="flex items-start gap-3">
+      <input
+        id={`${formId}-privacy`}
+        name="privacy"
+        type="checkbox"
+        required
+        class="mt-1 h-4 w-4 rounded border-slate-300 dark:border-white/20 text-adeje-blue focus:ring-adeje-blue cursor-pointer"
+      />
+      <label for={`${formId}-privacy`} class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 cursor-pointer">
+        {dict.form.privacyText}{' '}
+        <a
+          href={localizedPath(lang, 'legal')}
+          class="font-semibold text-adeje-blue dark:text-adeje-sky hover:underline"
+        >
+          {dict.form.privacyLinkText}
+        </a>
+        . *
+      </label>
+    </div>
+
+    <!-- Error message -->
+    <div
+      data-form-error
+      class="hidden rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-500/40 px-4 py-3 text-sm text-red-700 dark:text-red-200 font-medium"
+      role="alert"
+    >
+      {dict.form.errorText}
+    </div>
+
+    <!-- Success / Mailto confirmation -->
+    <div
+      data-form-success
+      class="hidden rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-500/40 p-4 space-y-2"
+      role="status"
+    >
+      <p class="font-display font-bold text-emerald-900 dark:text-emerald-200 text-base">{dict.form.successTitle}</p>
+      <p data-success-msg class="text-sm text-emerald-800 dark:text-emerald-300">{dict.form.successText}</p>
+      <div data-mailto-box class="hidden pt-2 space-y-2">
+        <p class="text-xs text-emerald-800 dark:text-emerald-300">{dict.form.mailtoFallbackText}</p>
+        <a
+          data-mailto-link
+          href={`mailto:${CLUB_INFO.email}`}
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-navy-900 dark:bg-adeje-gold hover:bg-navy-800 dark:hover:bg-adeje-gold-dark text-white dark:text-navy-950 text-xs font-bold transition-colors"
+        >
+          {dict.form.mailtoOpenButton}
+        </a>
+      </div>
+    </div>
+
+    <button
+      type="submit"
+      data-submit-btn
+      class="btn-shimmer w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-adeje-gold hover:bg-adeje-gold-dark text-navy-950 font-display font-extrabold text-sm uppercase tracking-wider shadow-md shadow-adeje-gold/25 transition-all hover:-translate-y-0.5 cursor-pointer"
+    >
+      {dict.form.submitButton}
+    </button>
+  </form>
+</div>
+
+<script is:inline define:vars={{ formId }}>
+  (function () {
+    const form = document.getElementById(formId);
+    if (!form) return;
+
+    const errorBox = form.querySelector('[data-form-error]');
+    const successBox = form.querySelector('[data-form-success]');
+    const successMsg = form.querySelector('[data-success-msg]');
+    const mailtoBox = form.querySelector('[data-mailto-box]');
+    const mailtoLink = form.querySelector('[data-mailto-link]');
+    const submitBtn = form.querySelector('[data-submit-btn]');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox?.classList.add('hidden');
+      successBox?.classList.add('hidden');
+
+      const data = new FormData(form);
+      if (data.get('_gotcha')) return;
+
+      const name = String(data.get('name') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const topic = String(data.get('topic') || '').trim();
+      const replyLanguage = String(data.get('replyLanguage') || '').trim();
+      const message = String(data.get('message') || '').trim();
+      const privacy = form.querySelector('input[name="privacy"]')?.checked;
+
+      if (!name || !email || !email.includes('@') || !message || !privacy) {
+        errorBox?.classList.remove('hidden');
+        return;
+      }
+
+      const endpoint = form.getAttribute('data-endpoint') || '';
+      const clubEmail = form.getAttribute('data-club-email') || 'adejeshootersclub@gmail.com';
+      const sendingLabel = form.getAttribute('data-sending') || '...';
+      const submitLabel = form.getAttribute('data-submit') || 'Send';
+
+      if (endpoint) {
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = sendingLabel;
+        }
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, topic, replyLanguage, message }),
+          });
+          if (res.ok) {
+            form.reset();
+            mailtoBox?.classList.add('hidden');
+            successMsg?.classList.remove('hidden');
+            successBox?.classList.remove('hidden');
+          } else {
+            errorBox?.classList.remove('hidden');
+          }
+        } catch {
+          errorBox?.classList.remove('hidden');
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = submitLabel;
+          }
+        }
+        return;
+      }
+
+      const subject = `[Adeje Shooters Club] ${topic} — ${name}`;
+      const body = [
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Preferred Language: ${replyLanguage}`,
+        `Topic: ${topic}`,
+        '',
+        message,
+      ].join('\n');
+
+      const href = `mailto:${clubEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      if (mailtoLink) mailtoLink.setAttribute('href', href);
+      successMsg?.classList.add('hidden');
+      mailtoBox?.classList.remove('hidden');
+      successBox?.classList.remove('hidden');
+      window.location.href = href;
+    });
+  })();
+</script>

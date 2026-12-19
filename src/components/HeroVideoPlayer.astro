@@ -1,0 +1,288 @@
+---
+import { CLUB_INFO } from '../data/club';
+import { assetPath, type Dictionary } from '../i18n';
+
+interface Props {
+  dict: Dictionary;
+  videoId?: string;
+}
+
+const { dict, videoId = CLUB_INFO.heroVideoId } = Astro.props;
+const embedSrc = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&rel=0&modestbranding=1&playsinline=1&enablejsapi=1`;
+---
+
+<div id="hero-video-placeholder" class="relative w-full">
+  <div
+    id="hero-video-shell"
+    data-expanded="false"
+    class="w-full transition-all duration-300"
+  >
+    <div
+      id="hero-video-card"
+      class="tactical-frame relative rounded-xl overflow-hidden border border-ipsc-kraft/35 bg-navy-900/95 shadow-2xl w-full transition-all duration-300"
+    >
+      <!-- Top bar inside cinema expanded mode -->
+      <div
+        id="hero-video-expanded-bar"
+        class="hidden items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-navy-950 border-b border-white/10"
+      >
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-adeje-gold animate-pulse"></span>
+          <span class="font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider text-white">
+            Adeje Shooters Club · {dict.home.video.badge}
+          </span>
+        </div>
+        <button
+          type="button"
+          data-video-collapse
+          aria-label={dict.home.video.collapse}
+          class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/10 hover:bg-adeje-gold hover:text-navy-950 text-white font-bold transition-colors cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- 16:9 Responsive YouTube Container -->
+      <div class="relative w-full aspect-video bg-navy-950 overflow-hidden">
+        <iframe
+          id="hero-yt-player"
+          src={embedSrc}
+          title={`Adeje Shooters Club — ${dict.home.video.badge}`}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"
+          class="absolute inset-0 w-full h-full border-0"
+        ></iframe>
+      </div>
+
+      <!-- Custom Interactive Controls Bar (Sound + Expand) -->
+      <div class="p-4 sm:p-5 bg-gradient-to-t from-navy-950 via-navy-950/98 to-navy-900/95 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+        <div class="flex items-center gap-3 min-w-0">
+          <img
+            src={assetPath('/images/real/logo-adeje-official.png')}
+            alt="Adeje Shooters Club"
+            width="40"
+            height="48"
+            class="w-10 h-12 object-contain shrink-0"
+          />
+          <div class="min-w-0">
+            <p class="font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider text-adeje-gold truncate">
+              {dict.home.video.badge}
+            </p>
+            <p class="text-xs text-slate-300 truncate">
+              IPSC Handgun · PCC · Mini Rifle
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <!-- Sound Toggle Button -->
+          <button
+            id="hero-video-sound-btn"
+            type="button"
+            aria-pressed="false"
+            data-label-on={dict.home.video.soundOn}
+            data-label-off={dict.home.video.soundOff}
+            class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-adeje-gold hover:bg-adeje-gold-dark text-navy-950 font-display font-extrabold text-xs uppercase tracking-wider shadow-md shadow-adeje-gold/20 transition-all hover:-translate-y-0.5 cursor-pointer flex-1 sm:flex-initial"
+          >
+            <!-- Muted Icon (shown initially while muted) -->
+            <svg data-icon-muted class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6" />
+            </svg>
+            <!-- Unmuted Icon (shown when sound active) -->
+            <svg data-icon-sound class="w-4 h-4 shrink-0 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+            </svg>
+            <span data-sound-label>{dict.home.video.soundOn}</span>
+          </button>
+
+          <!-- Expand / Collapse Video Button -->
+          <button
+            id="hero-video-expand-btn"
+            type="button"
+            aria-pressed="false"
+            data-label-expand={dict.home.video.expand}
+            data-label-collapse={dict.home.video.collapse}
+            class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/12 hover:bg-white/20 border border-white/20 text-white font-display font-bold text-xs uppercase tracking-wider transition-all hover:-translate-y-0.5 cursor-pointer flex-1 sm:flex-initial"
+          >
+            <!-- Expand Icon -->
+            <svg data-icon-expand class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg>
+            <!-- Collapse Icon -->
+            <svg data-icon-collapse class="w-4 h-4 shrink-0 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 14h6v6M20 10h-6V4M10 14l-7 7M14 10l7-7" />
+            </svg>
+            <span data-expand-label>{dict.home.video.expand}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const iframe = document.getElementById('hero-yt-player');
+    const placeholder = document.getElementById('hero-video-placeholder');
+    const shell = document.getElementById('hero-video-shell');
+    const card = document.getElementById('hero-video-card');
+    const expandedBar = document.getElementById('hero-video-expanded-bar');
+    const soundBtn = document.getElementById('hero-video-sound-btn');
+    const expandBtn = document.getElementById('hero-video-expand-btn');
+    const collapseBtn = document.querySelector('[data-video-collapse]');
+
+    if (!iframe || !shell || !card || !soundBtn || !expandBtn) return;
+
+    let ytPlayer = null;
+    let isMuted = true;
+    let isExpanded = false;
+
+    // Helper to send raw YouTube postMessage commands as fallback
+    function sendYTCommand(func, args) {
+      try {
+        iframe.contentWindow?.postMessage(
+          JSON.stringify({ event: 'command', func, args: args || [] }),
+          '*'
+        );
+      } catch {}
+    }
+
+    // Load official YouTube IFrame API for rock-solid mute/unmute control
+    function initYTPlayer() {
+      if (window.YT && window.YT.Player && !ytPlayer) {
+        try {
+          ytPlayer = new window.YT.Player('hero-yt-player', {
+            events: {
+              onReady: (ev) => {
+                try {
+                  ev.target.mute();
+                  ev.target.playVideo();
+                } catch {}
+              },
+            },
+          });
+        } catch {}
+      }
+    }
+
+    if (window.YT && window.YT.Player) {
+      initYTPlayer();
+    } else {
+      const prevReady = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function () {
+        if (typeof prevReady === 'function') prevReady();
+        initYTPlayer();
+      };
+      if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        tag.async = true;
+        document.head.appendChild(tag);
+      }
+    }
+
+    // Sound Toggle UI + Action
+    const iconMuted = soundBtn.querySelector('[data-icon-muted]');
+    const iconSound = soundBtn.querySelector('[data-icon-sound]');
+    const soundLabel = soundBtn.querySelector('[data-sound-label]');
+
+    function updateSoundUI() {
+      const labelOn = soundBtn.getAttribute('data-label-on') || 'Sound on';
+      const labelOff = soundBtn.getAttribute('data-label-off') || 'Mute';
+      soundBtn.setAttribute('aria-pressed', String(!isMuted));
+      iconMuted?.classList.toggle('hidden', !isMuted);
+      iconSound?.classList.toggle('hidden', isMuted);
+      if (soundLabel) soundLabel.textContent = isMuted ? labelOn : labelOff;
+
+      if (isMuted) {
+        soundBtn.className =
+          'inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-adeje-gold hover:bg-adeje-gold-dark text-navy-950 font-display font-extrabold text-xs uppercase tracking-wider shadow-md shadow-adeje-gold/20 transition-all hover:-translate-y-0.5 cursor-pointer flex-1 sm:flex-initial';
+      } else {
+        soundBtn.className =
+          'inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-display font-extrabold text-xs uppercase tracking-wider shadow-md shadow-emerald-500/25 transition-all hover:-translate-y-0.5 cursor-pointer flex-1 sm:flex-initial';
+      }
+    }
+
+    soundBtn.addEventListener('click', () => {
+      isMuted = !isMuted;
+      if (!isMuted) {
+        if (ytPlayer && typeof ytPlayer.unMute === 'function') {
+          try {
+            ytPlayer.unMute();
+            ytPlayer.setVolume(100);
+            ytPlayer.playVideo();
+          } catch {}
+        }
+        sendYTCommand('unMute');
+        sendYTCommand('setVolume', [100]);
+        sendYTCommand('playVideo');
+      } else {
+        if (ytPlayer && typeof ytPlayer.mute === 'function') {
+          try {
+            ytPlayer.mute();
+          } catch {}
+        }
+        sendYTCommand('mute');
+      }
+      updateSoundUI();
+    });
+
+    // Expand / Collapse Cinema View (keeps live iframe running without reload)
+    const iconExpand = expandBtn.querySelector('[data-icon-expand]');
+    const iconCollapse = expandBtn.querySelector('[data-icon-collapse]');
+    const expandLabel = expandBtn.querySelector('[data-expand-label]');
+
+    function setExpanded(nextState) {
+      isExpanded = nextState;
+      const labelExpand = expandBtn.getAttribute('data-label-expand') || 'Expand';
+      const labelCollapse = expandBtn.getAttribute('data-label-collapse') || 'Minimize';
+
+      expandBtn.setAttribute('aria-pressed', String(isExpanded));
+      iconExpand?.classList.toggle('hidden', isExpanded);
+      iconCollapse?.classList.toggle('hidden', !isExpanded);
+      if (expandLabel) expandLabel.textContent = isExpanded ? labelCollapse : labelExpand;
+      shell.setAttribute('data-expanded', String(isExpanded));
+
+      if (isExpanded) {
+        if (placeholder) {
+          placeholder.style.minHeight = `${card.offsetHeight}px`;
+        }
+        shell.className =
+          'fixed inset-0 z-[100] bg-navy-950/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-8 transition-all duration-300';
+        card.className =
+          'relative rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-adeje-gold/50 bg-navy-900 shadow-2xl w-full max-w-6xl animate-lightbox-pop';
+        expandedBar?.classList.remove('hidden');
+        expandedBar?.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      } else {
+        if (placeholder) {
+          placeholder.style.minHeight = '';
+        }
+        shell.className = 'w-full transition-all duration-300';
+        card.className =
+          'relative rounded-3xl overflow-hidden border border-white/15 bg-navy-900/95 shadow-2xl w-full transition-all duration-300';
+        expandedBar?.classList.add('hidden');
+        expandedBar?.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+    }
+
+    expandBtn.addEventListener('click', () => setExpanded(!isExpanded));
+    collapseBtn?.addEventListener('click', () => setExpanded(false));
+
+    shell.addEventListener('click', (e) => {
+      if (isExpanded && e.target === shell) {
+        setExpanded(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isExpanded) {
+        setExpanded(false);
+      }
+    });
+  })();
+</script>

@@ -1,0 +1,78 @@
+---
+import '../styles/global.css';
+import FlagIcon from '../components/FlagIcon.astro';
+import { BASE_PREFIX, LOCALES, LOCALE_META, assetPath, localizedPath } from '../i18n';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adeje Shooters Club — Tenerife</title>
+    <meta
+      name="description"
+      content="Adeje Shooters Club Tenerife — IPSC & Sport Shooting Club."
+    />
+    <link rel="icon" type="image/svg+xml" href={assetPath('/favicon.svg')} />
+    <meta http-equiv="refresh" content={`3;url=${localizedPath('es')}`} />
+  </head>
+  <body class="min-h-screen bg-navy-950 text-white flex items-center justify-center p-6 bg-range-grid relative overflow-hidden">
+    <div class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-adeje-sky/15 blur-3xl animate-ambient-glow"></div>
+    <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-adeje-gold/15 blur-3xl animate-ambient-glow"></div>
+
+    <main class="relative max-w-md w-full text-center space-y-6 bg-navy-900/90 border border-white/10 rounded-3xl p-8 shadow-2xl backdrop-blur-md">
+      <img
+        src={assetPath('/images/real/logo-adeje-official.png')}
+        alt="Adeje Shooters Club"
+        width="88"
+        height="104"
+        class="mx-auto w-22 h-26 object-contain animate-soft-float drop-shadow-xl"
+      />
+      <div>
+        <h1 class="font-display font-black text-2xl sm:text-3xl tracking-tight uppercase">
+          Adeje Shooters Club
+        </h1>
+        <p class="mt-2 text-sm text-adeje-sky font-semibold tracking-wider uppercase">
+          Tenerife · IPSC &amp; Olympic Shooting
+        </p>
+      </div>
+
+      <div class="grid grid-cols-5 gap-2.5 pt-2">
+        {LOCALES.map((loc) => (
+          <a
+            href={localizedPath(loc)}
+            title={LOCALE_META[loc].nativeName}
+            aria-label={LOCALE_META[loc].nativeName}
+            class="flex items-center justify-center py-3.5 rounded-xl bg-white/8 hover:bg-adeje-gold/20 border border-white/15 hover:border-adeje-gold transition-all duration-200 hover:-translate-y-1 hover:scale-105"
+          >
+            <FlagIcon lang={loc} class="w-9 h-6" />
+          </a>
+        ))}
+      </div>
+    </main>
+
+    <script is:inline define:vars={{ basePrefix: BASE_PREFIX }}>
+      (function () {
+        const supported = ['es', 'en', 'nl', 'de', 'ru'];
+        let chosen = null;
+        try {
+          const saved = localStorage.getItem('asc_preferred_lang');
+          if (saved && supported.includes(saved)) chosen = saved;
+        } catch {}
+
+        if (!chosen) {
+          const browserLangs = navigator.languages || [navigator.language || 'es'];
+          for (const raw of browserLangs) {
+            const code = String(raw).toLowerCase().slice(0, 2);
+            if (supported.includes(code)) {
+              chosen = code;
+              break;
+            }
+          }
+        }
+        window.location.replace(basePrefix + '/' + (chosen || 'es') + '/');
+      })();
+    </script>
+  </body>
+</html>

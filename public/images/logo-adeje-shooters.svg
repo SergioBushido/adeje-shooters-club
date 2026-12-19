@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 144" fill="none" role="img" aria-label="Adeje Shooters Club">
+  <!-- IPSC Classic Target Shield Silhouette -->
+  <path d="M41 4H79V22L108 42V106L84 138H36L12 106V42L41 22V4Z" fill="#C9A272" stroke="#0F1E36" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Inner scoring perforation line -->
+  <path d="M45 10H75V25L101 44V103L80 132H40L19 103V44L45 25V10Z" stroke="#8C6B43" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <!-- A-Zone Head Box -->
+  <rect x="49" y="13" width="22" height="14" rx="1.5" stroke="#8C6B43" stroke-width="1.4"/>
+  <!-- Center Navy Badge Panel -->
+  <path d="M22 48L44 33H76L98 48V101L78 127H42L22 101V48Z" fill="#0F1E36"/>
+  <!-- Coastal Waves (Adeje Blue & Yellow) -->
+  <path d="M28 96C38 89 48 103 60 96C72 89 82 103 92 96" stroke="#38BDF8" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M31 106C41 99 50 112 60 106C70 99 79 112 89 106" stroke="#F2C900" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M37 115C46 110 53 119 60 115C67 110 74 119 83 115" stroke="#2563EB" stroke-width="3.4" stroke-linecap="round"/>
+  <!-- Typography -->
+  <text x="60" y="57" text-anchor="middle" fill="#F2C900" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="14" letter-spacing="1.2">ADEJE</text>
+  <text x="60" y="72" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="11.5" letter-spacing="0.8">SHOOTERS</text>
+  <text x="60" y="84" text-anchor="middle" fill="#93C5FD" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.5" letter-spacing="2.2">CLUB</text>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <path d="M22 3H42V11L56 21V46L44 61H20L8 46V21L22 11V3Z" fill="#0F1E36" stroke="#F2C900" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M16 41C23 36 27 45 32 41C37 36 41 45 48 41" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M19 49C25 45 28 52 32 49C36 45 39 52 45 49" stroke="#F2C900" stroke-width="3.2" stroke-linecap="round"/>
+  <text x="32" y="32" text-anchor="middle" fill="#FFFFFF" font-family="Arial Black, sans-serif" font-weight="900" font-size="14">ASC</text>
+</svg>
