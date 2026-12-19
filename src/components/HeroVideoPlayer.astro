@@ -56,26 +56,26 @@ const embedSrc = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loo
       </div>
 
       <!-- Custom Interactive Controls Bar (Sound + Expand) -->
-      <div class="p-4 sm:p-5 bg-gradient-to-t from-navy-950 via-navy-950/98 to-navy-900/95 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
-        <div class="flex items-center gap-3 min-w-0">
+      <div class="p-3.5 sm:p-5 bg-gradient-to-t from-navy-950 via-navy-950/98 to-navy-900/95 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
           <img
             src={assetPath('/images/real/logo-adeje-official.png')}
             alt="Adeje Shooters Club"
             width="40"
             height="48"
-            class="w-10 h-12 object-contain shrink-0"
+            class="w-8 h-10 sm:w-10 sm:h-12 object-contain shrink-0"
           />
           <div class="min-w-0">
-            <p class="font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider text-adeje-gold truncate">
+            <p class="font-display font-bold text-xs sm:text-sm uppercase tracking-wider text-adeje-gold truncate">
               {dict.home.video.badge}
             </p>
-            <p class="text-xs text-slate-300 truncate">
+            <p class="text-[11px] sm:text-xs text-slate-300 truncate">
               IPSC Handgun · PCC · Mini Rifle
             </p>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 shrink-0 w-full sm:w-auto">
           <!-- Sound Toggle Button -->
           <button
             id="hero-video-sound-btn"
@@ -83,7 +83,7 @@ const embedSrc = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loo
             aria-pressed="false"
             data-label-on={dict.home.video.soundOn}
             data-label-off={dict.home.video.soundOff}
-            class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-adeje-gold hover:bg-adeje-gold-dark text-navy-950 font-display font-extrabold text-xs uppercase tracking-wider shadow-md shadow-adeje-gold/20 transition-all hover:-translate-y-0.5 cursor-pointer flex-1 sm:flex-initial"
+            class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2.5 rounded-xl bg-adeje-gold hover:bg-adeje-gold-dark text-navy-950 font-display font-bold text-[11px] sm:text-xs uppercase tracking-wider shadow-md shadow-adeje-gold/20 transition-all hover:-translate-y-0.5 active:scale-95 cursor-pointer"
           >
             <!-- Muted Icon (shown initially while muted) -->
             <svg data-icon-muted class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -105,7 +105,7 @@ const embedSrc = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loo
             aria-pressed="false"
             data-label-expand={dict.home.video.expand}
             data-label-collapse={dict.home.video.collapse}
-            class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/12 hover:bg-white/20 border border-white/20 text-white font-display font-bold text-xs uppercase tracking-wider transition-all hover:-translate-y-0.5 cursor-pointer flex-1 sm:flex-initial"
+            class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2.5 rounded-xl bg-white/12 hover:bg-white/20 border border-white/20 text-white font-display font-bold text-[11px] sm:text-xs uppercase tracking-wider transition-all hover:-translate-y-0.5 active:scale-95 cursor-pointer"
           >
             <!-- Expand Icon -->
             <svg data-icon-expand class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -199,10 +199,10 @@ const embedSrc = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loo
 
       if (isMuted) {
         soundBtn.className =
-          'inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-adeje-gold hover:bg-adeje-gold-dark text-navy-950 font-display font-extrabold text-xs uppercase tracking-wider shadow-md shadow-adeje-gold/20 transition-all hover:-translate-y-0.5 cursor-pointer flex-1 sm:flex-initial';
+          'inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2.5 rounded-xl bg-adeje-gold hover:bg-adeje-gold-dark text-navy-950 font-display font-bold text-[11px] sm:text-xs uppercase tracking-wider shadow-md shadow-adeje-gold/20 transition-all hover:-translate-y-0.5 active:scale-95 cursor-pointer';
       } else {
         soundBtn.className =
-          'inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-display font-extrabold text-xs uppercase tracking-wider shadow-md shadow-emerald-500/25 transition-all hover:-translate-y-0.5 cursor-pointer flex-1 sm:flex-initial';
+          'inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-display font-bold text-[11px] sm:text-xs uppercase tracking-wider shadow-md shadow-emerald-500/25 transition-all hover:-translate-y-0.5 active:scale-95 cursor-pointer';
       }
     }
 

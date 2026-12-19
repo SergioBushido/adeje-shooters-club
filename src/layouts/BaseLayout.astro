@@ -104,12 +104,12 @@ const fullOgImage = ogImage.startsWith('http') ? ogImage : `${siteOrigin}${asset
     </main>
     <Footer lang={lang} dict={dict} />
 
-    <!-- Floating Back-to-Top Dynamic Button -->
+    <!-- Floating Back-to-Top Dynamic Button (sits cleanly above mobile bottom dock) -->
     <button
       id="back-to-top-btn"
       type="button"
       aria-label="Back to top"
-      class="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-navy-950/90 hover:bg-adeje-gold text-adeje-gold hover:text-navy-950 border border-adeje-gold/40 shadow-xl backdrop-blur-md flex items-center justify-center opacity-0 translate-y-4 pointer-events-none transition-all duration-300 cursor-pointer"
+      class="fixed bottom-20 lg:bottom-6 right-4 lg:right-6 z-40 w-10 h-10 lg:w-11 lg:h-11 rounded-full bg-navy-950/92 hover:bg-adeje-gold text-adeje-gold hover:text-navy-950 border border-adeje-gold/50 shadow-xl backdrop-blur-md flex items-center justify-center opacity-0 translate-y-4 pointer-events-none transition-all duration-300 cursor-pointer"
     >
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
@@ -158,13 +158,20 @@ const fullOgImage = ogImage.startsWith('http') ? ogImage : `${siteOrigin}${asset
 
           if (progressBar) progressBar.style.width = `${pct}%`;
 
+          if (!reducedMotion) {
+            const heroBg = document.querySelector('.hero-parallax-bg');
+            if (heroBg && scrollTop < 900) {
+              heroBg.style.setProperty('--hero-parallax', `${Math.round(scrollTop * 0.18)}px`);
+            }
+          }
+
           if (header) {
             header.classList.toggle('shadow-xl', scrollTop > 20);
             header.classList.toggle('shadow-navy-950/40', scrollTop > 20);
           }
 
           if (backToTop) {
-            const visible = scrollTop > 380;
+            const visible = scrollTop > 320;
             backToTop.classList.toggle('opacity-0', !visible);
             backToTop.classList.toggle('translate-y-4', !visible);
             backToTop.classList.toggle('pointer-events-none', !visible);
@@ -194,7 +201,7 @@ const fullOgImage = ogImage.startsWith('http') ? ogImage : `${siteOrigin}${asset
                 obs.unobserve(el);
               });
             },
-            { threshold: 0.12, rootMargin: '0px 0px -36px 0px' }
+            { threshold: 0.04, rootMargin: '0px 0px -8px 0px' }
           );
           revealEls.forEach((el) => revealObserver.observe(el));
         }
