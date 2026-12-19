@@ -470,21 +470,6 @@ export const GALLERY_ITEMS: GalleryItem[] = [
       ru: 'Официальный подиум в Федерации стрельбы Тенерифе (@adejeshootersclub)',
     },
   },
-  {
-    id: 'real-ig-4',
-    src: '/images/real/ig-stage-start.jpg',
-    category: 'instagram',
-    aspect: 'landscape',
-    year: '2026',
-    source: 'instagram',
-    captions: {
-      es: 'Posición de salida ante blanco clásico de IPSC en entrenamiento oficial (@adejeshootersclub)',
-      en: 'Start position facing a classic IPSC paper target during official training (@adejeshootersclub)',
-      nl: 'Startpositie voor een klassiek IPSC-doel tijdens de training (@adejeshootersclub)',
-      de: 'Startposition vor einer klassischen IPSC-Scheibe im Training (@adejeshootersclub)',
-      ru: 'Стартовая позиция перед классической мишенью IPSC (@adejeshootersclub)',
-    },
-  },
   // IV Extreme Adeje Shooters (2025)
   {
     id: 'real-eiv-1',

@@ -22,11 +22,11 @@ const dict = getDictionary(lang);
 
 // Select 5 diverse real club photos for gallery showcase on Home
 const previewPhotos = [
-  GALLERY_ITEMS[0], // V Extreme handgun action + club banner
+  GALLERY_ITEMS[2], // V Extreme stage action (rear angle)
   GALLERY_ITEMS[4], // Instagram rain action
-  GALLERY_ITEMS[8], // IV Extreme PCC/Mini Rifle barricade
-  GALLERY_ITEMS[12], // Spain National Mini Rifle Champions podium
-  GALLERY_ITEMS[13], // Florida USA Extreme Open delegation
+  GALLERY_ITEMS[7], // IV Extreme PCC/Mini Rifle barricade
+  GALLERY_ITEMS[11], // Spain National Mini Rifle Champions podium
+  GALLERY_ITEMS[12], // Florida USA Extreme Open delegation
 ];
 
 const marqueeItems = [
@@ -47,16 +47,16 @@ const marqueeItems = [
 >
   <!-- HERO SECTION — BRIGHT SUNLIT DAY MODE / DRAMATIC BASALT NIGHT MODE -->
   <section class="relative overflow-hidden bg-paper-50 dark:bg-navy-950 text-navy-950 dark:text-white transition-colors">
-    <!-- Vivid Real Club Action Background with Smooth Parallax -->
+    <!-- Wide Panoramic Tenerife IPSC Range Background (no identifiable face/shirt) -->
     <div class="absolute inset-0 overflow-hidden">
       <img
-        src={assetPath('/images/real/extreme-v-02.jpg')}
+        src={assetPath('/images/real/hero-tenerife-stage.jpg')}
         alt=""
-        class="hero-parallax-bg w-full h-full object-cover object-center opacity-35 dark:opacity-55"
+        class="hero-parallax-bg w-full h-full object-cover object-center opacity-45 dark:opacity-55"
         loading="eager"
       />
-      <div class="absolute inset-0 bg-gradient-to-b from-white/86 via-paper-50/68 to-paper-100/95 lg:bg-gradient-to-r lg:from-white/92 lg:via-paper-50/75 lg:to-paper-100/50 dark:from-navy-950/78 dark:via-navy-950/50 dark:to-navy-950/92 dark:lg:from-navy-950/85 dark:lg:via-navy-950/52 dark:lg:to-navy-950/35"></div>
-      <div class="absolute inset-0 bg-range-grid opacity-35 dark:opacity-45"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-white/84 via-paper-50/64 to-paper-100/95 lg:bg-gradient-to-r lg:from-white/90 lg:via-paper-50/70 lg:to-paper-100/45 dark:from-navy-950/76 dark:via-navy-950/48 dark:to-navy-950/90 dark:lg:from-navy-950/84 dark:lg:via-navy-950/50 dark:lg:to-navy-950/30"></div>
+      <div class="absolute inset-0 bg-range-grid opacity-30 dark:opacity-40"></div>
     </div>
 
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16 lg:py-22">
