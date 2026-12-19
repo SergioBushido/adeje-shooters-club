@@ -39,29 +39,29 @@ const sponsorPosters = EXTREME_POSTERS.slice(3);
   ogImage="/images/posters/v-extreme-2026.jpg"
 >
   <!-- CHAMPIONSHIP MASTHEAD + LARGE OFFICIAL POSTERS IN FIRST POSITION -->
-  <section class="relative overflow-hidden bg-navy-950 text-white bg-range-grid border-b border-ipsc-kraft/30">
+  <section class="relative overflow-hidden bg-paper-50 dark:bg-navy-950 text-navy-950 dark:text-white bg-range-grid border-b border-ipsc-kraft/30 transition-colors">
     <div class="absolute inset-0">
       <img
         src={assetPath('/images/real/extreme-iv-01.jpg')}
         alt=""
-        class="hero-parallax-bg w-full h-full object-cover opacity-42"
+        class="hero-parallax-bg w-full h-full object-cover opacity-28 dark:opacity-42"
         loading="eager"
       />
-      <div class="absolute inset-0 bg-gradient-to-b from-navy-950/70 via-navy-950/82 to-navy-950"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-white/85 via-paper-50/88 to-paper-100 dark:from-navy-950/70 dark:via-navy-950/82 dark:to-navy-950"></div>
     </div>
 
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-14 pb-12 sm:pb-18">
       <!-- Compact Championship Title Bar -->
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-white/10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-navy-950/12 dark:border-white/10">
         <div class="space-y-3 max-w-3xl">
-          <span class="inline-flex items-center gap-2 px-3.5 py-1 bg-ipsc-kraft/20 border border-ipsc-kraft/50 text-ipsc-kraft font-mono text-xs font-bold uppercase tracking-widest">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 bg-white/90 dark:bg-ipsc-kraft/20 border border-ipsc-kraft/60 text-ipsc-kraft-dark dark:text-ipsc-kraft font-mono text-xs font-bold uppercase tracking-widest">
             <span class="w-2 h-2 rounded-full bg-adeje-gold animate-pulse"></span>
             {dict.extreme.badge}
           </span>
-          <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-[0.98]">
+          <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-[0.98] text-navy-950 dark:text-white">
             {dict.extreme.title}
           </h1>
-          <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+          <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed max-w-2xl">
             {dict.extreme.subtitle}
           </p>
         </div>
@@ -75,7 +75,7 @@ const sponsorPosters = EXTREME_POSTERS.slice(3);
           </a>
           <a
             href="#extreme-notify-form"
-            class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-white/10 hover:bg-white/18 border border-white/20 text-white font-display font-semibold text-sm uppercase tracking-wider transition-colors"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-white dark:bg-white/10 hover:bg-paper-100 dark:hover:bg-white/18 border border-navy-950/20 dark:border-white/20 text-navy-950 dark:text-white font-display font-semibold text-sm uppercase tracking-wider transition-colors"
           >
             {dict.extreme.ctaNotify}
           </a>
@@ -86,14 +86,14 @@ const sponsorPosters = EXTREME_POSTERS.slice(3);
       <div class="pt-10 sm:pt-12 space-y-8">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <p class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-adeje-gold">
+            <p class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-adeje-blue dark:text-adeje-gold">
               ARCHIVE // POSTERS
             </p>
-            <h2 class="mt-1 font-display font-bold text-2xl sm:text-4xl uppercase tracking-wide text-white">
+            <h2 class="mt-1 font-display font-bold text-2xl sm:text-4xl uppercase tracking-wide text-navy-950 dark:text-white">
               {dict.extreme.postersTitle}
             </h2>
           </div>
-          <p class="text-xs sm:text-sm text-slate-400 max-w-md">
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-md">
             {dict.extreme.postersSubtitle}
           </p>
         </div>
@@ -106,7 +106,7 @@ const sponsorPosters = EXTREME_POSTERS.slice(3);
               <figure
                 data-reveal="zoom"
                 data-reveal-delay={String(idx * 90)}
-                class="tactical-frame card-dynamic group rounded-xl overflow-hidden bg-navy-900 border border-ipsc-kraft/40 shadow-2xl shadow-black/50 flex flex-col"
+                class="tactical-frame card-dynamic group rounded-xl overflow-hidden bg-white dark:bg-navy-900 border border-paper-200 dark:border-ipsc-kraft/40 shadow-xl dark:shadow-black/50 flex flex-col"
               >
                 <button
                   type="button"
@@ -117,7 +117,7 @@ const sponsorPosters = EXTREME_POSTERS.slice(3);
                   data-poster-sub={poster.subtitles[lang]}
                   class="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-adeje-gold cursor-zoom-in flex-1 flex flex-col"
                 >
-                  <div class="relative w-full bg-black/70 overflow-hidden">
+                  <div class="relative w-full bg-paper-100 dark:bg-black/70 overflow-hidden">
                     <img
                       src={posterSrc}
                       alt={poster.titles[lang]}
@@ -127,17 +127,17 @@ const sponsorPosters = EXTREME_POSTERS.slice(3);
                     <span class="absolute top-3 left-3 px-3 py-1 bg-navy-950/90 border border-adeje-gold/50 text-adeje-gold font-mono text-xs font-bold tracking-wider">
                       {poster.year}
                     </span>
-                    <div class="absolute inset-0 bg-navy-950/0 group-hover:bg-navy-950/35 transition-colors flex items-center justify-center">
+                    <div class="absolute inset-0 bg-navy-950/0 group-hover:bg-navy-950/30 transition-colors flex items-center justify-center">
                       <span class="clip-ipsc px-5 py-2.5 bg-adeje-gold text-navy-950 font-display font-bold text-sm uppercase tracking-wider opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all shadow-xl">
                         {dict.extreme.viewPosterLabel} ⤢
                       </span>
                     </div>
                   </div>
-                  <figcaption class="p-4 sm:p-5 bg-navy-900 border-t border-white/10 space-y-1">
-                    <p class="font-display font-bold text-lg sm:text-xl uppercase tracking-wide text-white group-hover:text-adeje-gold transition-colors">
+                  <figcaption class="p-4 sm:p-5 bg-white dark:bg-navy-900 border-t border-paper-200 dark:border-white/10 space-y-1">
+                    <p class="font-display font-bold text-lg sm:text-xl uppercase tracking-wide text-navy-950 dark:text-white group-hover:text-adeje-blue dark:group-hover:text-adeje-gold transition-colors">
                       {poster.titles[lang]}
                     </p>
-                    <p class="font-mono text-xs text-ipsc-kraft">
+                    <p class="font-mono text-xs text-ipsc-kraft-dark dark:text-ipsc-kraft">
                       {poster.subtitles[lang]}
                     </p>
                   </figcaption>
@@ -155,7 +155,7 @@ const sponsorPosters = EXTREME_POSTERS.slice(3);
             <figure
               data-reveal="zoom"
               data-reveal-delay={String(idx * 100)}
-              class="card-dynamic group rounded-xl overflow-hidden bg-navy-900 border border-white/15 hover:border-adeje-gold/50 shadow-xl flex flex-col"
+              class="card-dynamic group rounded-xl overflow-hidden bg-white dark:bg-navy-900 border border-paper-200 dark:border-white/15 hover:border-adeje-blue dark:hover:border-adeje-gold/50 shadow-lg flex flex-col"
             >
               <button
                 type="button"
@@ -166,7 +166,7 @@ const sponsorPosters = EXTREME_POSTERS.slice(3);
                 data-poster-sub={poster.subtitles[lang]}
                 class="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-adeje-gold cursor-zoom-in flex-1 flex flex-col"
               >
-                <div class="relative w-full aspect-[4/4.6] bg-navy-950 overflow-hidden flex items-center justify-center p-2">
+                <div class="relative w-full aspect-[4/4.6] bg-paper-100 dark:bg-navy-950 overflow-hidden flex items-center justify-center p-2">
                   <img
                     src={spSrc}
                     alt={poster.titles[lang]}
@@ -177,14 +177,14 @@ const sponsorPosters = EXTREME_POSTERS.slice(3);
                     {poster.year}
                   </span>
                 </div>
-                <figcaption class="p-4 bg-navy-900 border-t border-white/10 flex items-center justify-between gap-2">
+                <figcaption class="p-4 bg-white dark:bg-navy-900 border-t border-paper-200 dark:border-white/10 flex items-center justify-between gap-2">
                   <div>
-                    <p class="font-display font-bold text-base sm:text-lg uppercase text-white group-hover:text-adeje-gold transition-colors">
+                    <p class="font-display font-bold text-base sm:text-lg uppercase text-navy-950 dark:text-white group-hover:text-adeje-blue dark:group-hover:text-adeje-gold transition-colors">
                       {poster.titles[lang]}
                     </p>
-                    <p class="text-xs text-slate-400">{poster.subtitles[lang]}</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">{poster.subtitles[lang]}</p>
                   </div>
-                  <span class="text-xs font-mono font-bold text-adeje-gold uppercase shrink-0">
+                  <span class="text-xs font-mono font-bold text-adeje-blue dark:text-adeje-gold uppercase shrink-0">
                     {dict.extreme.viewPosterLabel} ⤢
                   </span>
                 </figcaption>
@@ -199,11 +199,11 @@ const sponsorPosters = EXTREME_POSTERS.slice(3);
   </section>
 
   <!-- NEXT EDITION: VI EXTREME ADEJE SHOOTERS (2027) -->
-  <section id="vi-extreme-2027" class="py-16 sm:py-20 bg-paper-100 dark:bg-navy-950 transition-colors">
+  <section id="vi-extreme-2027" class="py-14 sm:py-20 bg-paper-100 dark:bg-navy-950 transition-colors">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div
         data-reveal
-        class="card-spotlight clip-cut-tr bg-navy-950 dark:bg-navy-900 text-white border border-ipsc-kraft/40 p-7 sm:p-10 lg:p-12 shadow-2xl"
+        class="card-spotlight clip-cut-tr bg-white dark:bg-navy-900 text-navy-950 dark:text-white border-2 border-adeje-gold/70 dark:border-ipsc-kraft/40 p-6 sm:p-10 lg:p-12 shadow-xl"
       >
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-6 space-y-4">
@@ -211,14 +211,14 @@ const sponsorPosters = EXTREME_POSTERS.slice(3);
               <span class="clip-ipsc px-4 py-1 bg-adeje-gold text-navy-950 font-display font-bold text-xs uppercase tracking-wider">
                 {dict.extreme.upcomingTag}
               </span>
-              <span class="font-mono text-xs font-bold text-ipsc-kraft uppercase tracking-widest">
+              <span class="font-mono text-xs font-bold text-ipsc-kraft-dark dark:text-ipsc-kraft uppercase tracking-widest">
                 {upcoming.level} · TENERIFE
               </span>
             </div>
-            <h2 class="font-display font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white">
+            <h2 class="font-display font-bold text-3xl sm:text-5xl uppercase tracking-tight text-navy-950 dark:text-white">
               {upcoming.name}
             </h2>
-            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
               {dict.extreme.upcomingNote}
             </p>
             <div class="pt-2">
@@ -233,38 +233,38 @@ const sponsorPosters = EXTREME_POSTERS.slice(3);
 
           <div class="lg:col-span-6 space-y-4">
             <dl class="grid grid-cols-2 gap-3.5 text-sm">
-              <div class="rounded-lg bg-white/5 border border-white/10 p-4">
-                <dt class="font-mono text-[11px] uppercase tracking-wider text-ipsc-kraft">
+              <div class="rounded-lg bg-paper-50 dark:bg-white/5 border border-paper-200 dark:border-white/10 p-4">
+                <dt class="font-mono text-[11px] uppercase tracking-wider text-ipsc-kraft-dark dark:text-ipsc-kraft">
                   {dict.extreme.specsLabels.dates}
                 </dt>
-                <dd class="mt-1.5 font-display font-bold text-lg text-white">{upcoming.dates[lang]}</dd>
+                <dd class="mt-1.5 font-display font-bold text-lg text-navy-950 dark:text-white">{upcoming.dates[lang]}</dd>
               </div>
-              <div class="rounded-lg bg-white/5 border border-white/10 p-4">
-                <dt class="font-mono text-[11px] uppercase tracking-wider text-ipsc-kraft">
+              <div class="rounded-lg bg-paper-50 dark:bg-white/5 border border-paper-200 dark:border-white/10 p-4">
+                <dt class="font-mono text-[11px] uppercase tracking-wider text-ipsc-kraft-dark dark:text-ipsc-kraft">
                   {dict.extreme.specsLabels.stages}
                 </dt>
-                <dd class="mt-1.5 font-display font-bold text-lg text-adeje-gold">{upcoming.stages}</dd>
+                <dd class="mt-1.5 font-display font-bold text-lg text-adeje-blue dark:text-adeje-gold">{upcoming.stages}</dd>
               </div>
-              <div class="rounded-lg bg-white/5 border border-white/10 p-4">
-                <dt class="font-mono text-[11px] uppercase tracking-wider text-ipsc-kraft">
+              <div class="rounded-lg bg-paper-50 dark:bg-white/5 border border-paper-200 dark:border-white/10 p-4">
+                <dt class="font-mono text-[11px] uppercase tracking-wider text-ipsc-kraft-dark dark:text-ipsc-kraft">
                   {dict.extreme.specsLabels.minRounds}
                 </dt>
-                <dd class="mt-1.5 font-display font-bold text-lg text-white">{upcoming.minRounds}</dd>
+                <dd class="mt-1.5 font-display font-bold text-lg text-navy-950 dark:text-white">{upcoming.minRounds}</dd>
               </div>
-              <div class="rounded-lg bg-white/5 border border-white/10 p-4">
-                <dt class="font-mono text-[11px] uppercase tracking-wider text-ipsc-kraft">
+              <div class="rounded-lg bg-paper-50 dark:bg-white/5 border border-paper-200 dark:border-white/10 p-4">
+                <dt class="font-mono text-[11px] uppercase tracking-wider text-ipsc-kraft-dark dark:text-ipsc-kraft">
                   {dict.extreme.specsLabels.fee}
                 </dt>
-                <dd class="mt-1.5 font-display font-bold text-lg text-white">{upcoming.fee}</dd>
+                <dd class="mt-1.5 font-display font-bold text-lg text-navy-950 dark:text-white">{upcoming.fee}</dd>
               </div>
             </dl>
 
             {upcoming.warmup && (
-              <div class="rounded-lg bg-adeje-sky/10 border border-adeje-sky/30 p-4 text-xs sm:text-sm">
-                <p class="font-display font-bold text-base uppercase text-adeje-sky tracking-wide">
+              <div class="rounded-lg bg-blue-50/80 dark:bg-adeje-sky/10 border border-adeje-blue/25 dark:border-adeje-sky/30 p-4 text-xs sm:text-sm">
+                <p class="font-display font-bold text-base uppercase text-adeje-blue dark:text-adeje-sky tracking-wide">
                   {dict.extreme.specsLabels.warmup}: {upcoming.warmup.name}
                 </p>
-                <p class="font-mono text-xs text-slate-200 mt-1">
+                <p class="font-mono text-xs text-slate-700 dark:text-slate-200 mt-1">
                   {upcoming.warmup.dates[lang]} · {upcoming.warmup.level} · {upcoming.warmup.stages}
                 </p>
               </div>
@@ -333,14 +333,14 @@ const sponsorPosters = EXTREME_POSTERS.slice(3);
 
       <!-- Rules + Ammo Warning -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div data-reveal="left" class="card-spotlight lg:col-span-7 rounded-xl bg-navy-950 dark:bg-navy-900 border border-ipsc-kraft/30 text-white p-6 sm:p-8 space-y-4">
-          <h3 class="font-display font-bold text-2xl uppercase text-adeje-gold">
+        <div data-reveal="left" class="card-spotlight lg:col-span-7 rounded-xl bg-white dark:bg-navy-900 border border-ipsc-kraft/50 dark:border-ipsc-kraft/30 text-navy-950 dark:text-white p-6 sm:p-8 space-y-4 shadow-sm">
+          <h3 class="font-display font-bold text-2xl uppercase text-adeje-blue dark:text-adeje-gold">
             {dict.extreme.rulesAlertTitle}
           </h3>
-          <ul class="space-y-2.5 text-sm sm:text-base text-slate-200">
+          <ul class="space-y-2.5 text-sm sm:text-base text-slate-700 dark:text-slate-200">
             {dict.extreme.rulesAlertPoints.map((pt) => (
               <li class="flex items-start gap-2.5">
-                <span class="text-adeje-gold font-black mt-0.5">▸</span>
+                <span class="text-adeje-blue dark:text-adeje-gold font-black mt-0.5">▸</span>
                 <span>{pt}</span>
               </li>
             ))}
@@ -550,13 +550,13 @@ const sponsorPosters = EXTREME_POSTERS.slice(3);
 
       <div
         data-reveal
-        class="card-spotlight clip-cut-tr bg-navy-950 dark:bg-navy-900 border border-ipsc-kraft/30 text-white p-7 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6"
+        class="card-spotlight clip-cut-tr bg-amber-50 dark:bg-navy-900 border-2 border-adeje-gold/70 dark:border-ipsc-kraft/30 text-navy-950 dark:text-white p-7 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-md"
       >
         <div class="space-y-2 max-w-2xl">
-          <h3 class="font-display font-bold text-2xl sm:text-3xl uppercase text-adeje-gold">
+          <h3 class="font-display font-bold text-2xl sm:text-3xl uppercase text-navy-950 dark:text-adeje-gold">
             {dict.extreme.sponsorCtaTitle}
           </h3>
-          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
             {dict.extreme.sponsorCtaText}
           </p>
         </div>

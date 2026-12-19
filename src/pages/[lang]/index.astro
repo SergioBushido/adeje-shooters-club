@@ -45,34 +45,34 @@ const marqueeItems = [
   description={dict.meta.pages.home.description}
   slug=""
 >
-  <!-- HERO SECTION — VIVID REAL BACKGROUND PHOTO + COMPACT MOBILE UX -->
-  <section class="relative overflow-hidden bg-navy-950 text-white">
+  <!-- HERO SECTION — BRIGHT SUNLIT DAY MODE / DRAMATIC BASALT NIGHT MODE -->
+  <section class="relative overflow-hidden bg-paper-50 dark:bg-navy-950 text-navy-950 dark:text-white transition-colors">
     <!-- Vivid Real Club Action Background with Smooth Parallax -->
     <div class="absolute inset-0 overflow-hidden">
       <img
         src={assetPath('/images/real/extreme-v-02.jpg')}
         alt=""
-        class="hero-parallax-bg w-full h-full object-cover object-center opacity-60 sm:opacity-55"
+        class="hero-parallax-bg w-full h-full object-cover object-center opacity-35 dark:opacity-55"
         loading="eager"
       />
-      <div class="absolute inset-0 bg-gradient-to-b from-navy-950/75 via-navy-950/45 to-navy-950/92 lg:bg-gradient-to-r lg:from-navy-950/85 lg:via-navy-950/52 lg:to-navy-950/35"></div>
-      <div class="absolute inset-0 bg-range-grid opacity-45"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-white/86 via-paper-50/68 to-paper-100/95 lg:bg-gradient-to-r lg:from-white/92 lg:via-paper-50/75 lg:to-paper-100/50 dark:from-navy-950/78 dark:via-navy-950/50 dark:to-navy-950/92 dark:lg:from-navy-950/85 dark:lg:via-navy-950/52 dark:lg:to-navy-950/35"></div>
+      <div class="absolute inset-0 bg-range-grid opacity-35 dark:opacity-45"></div>
     </div>
 
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16 lg:py-22">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
         <div class="lg:col-span-6 space-y-4 sm:space-y-6" data-reveal="left">
-          <div class="inline-flex items-center gap-2 px-3 py-1 bg-navy-950/75 backdrop-blur-xs border border-ipsc-kraft/60 text-ipsc-kraft font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-white/90 dark:bg-navy-950/75 backdrop-blur-xs border border-ipsc-kraft/60 text-ipsc-kraft-dark dark:text-ipsc-kraft font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider shadow-xs">
             <span class="w-2 h-2 rounded-full bg-adeje-gold animate-pulse shrink-0"></span>
             <span class="truncate">{dict.home.badge}</span>
           </div>
 
-          <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-[4rem] uppercase leading-[0.98] tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
+          <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-[4rem] uppercase leading-[0.98] tracking-tight text-navy-950 dark:text-white dark:drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
             {dict.home.heroTitle}{' '}
-            <span class="block text-adeje-gold mt-1">{dict.home.heroHighlight}</span>
+            <span class="block text-adeje-blue dark:text-adeje-gold mt-1">{dict.home.heroHighlight}</span>
           </h1>
 
-          <p class="text-sm sm:text-lg text-slate-100 leading-relaxed max-w-xl drop-shadow-[0_1px_6px_rgba(0,0,0,0.75)]">
+          <p class="text-sm sm:text-lg text-slate-800 dark:text-slate-100 leading-relaxed max-w-xl font-medium dark:font-normal">
             {dict.home.heroSubtitle}
           </p>
 
@@ -86,7 +86,7 @@ const marqueeItems = [
             </a>
             <a
               href={localizedPath(lang, 'extreme-adeje-shooters')}
-              class="inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3.5 sm:py-4 rounded-lg bg-navy-950/70 hover:bg-navy-950/90 border border-ipsc-kraft/65 text-white font-display font-semibold text-sm sm:text-base uppercase tracking-wider backdrop-blur-sm transition-all hover:-translate-y-0.5 active:scale-95"
+              class="inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3.5 sm:py-4 rounded-lg bg-white/90 dark:bg-navy-950/70 hover:bg-white dark:hover:bg-navy-950/90 border border-navy-950/20 dark:border-ipsc-kraft/65 text-navy-950 dark:text-white font-display font-semibold text-sm sm:text-base uppercase tracking-wider backdrop-blur-sm shadow-xs transition-all hover:-translate-y-0.5 active:scale-95"
             >
               {dict.home.ctaSecondary}
             </a>
@@ -100,12 +100,12 @@ const marqueeItems = [
       </div>
 
       <!-- Compact Telemetry Metrics Bar -->
-      <div class="mt-8 sm:mt-14 pt-6 border-t border-white/15 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div class="mt-8 sm:mt-14 pt-6 border-t border-navy-950/15 dark:border-white/15 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
         {dict.home.stats.map((stat, idx) => (
-          <div class="border-l-2 border-adeje-gold/75 pl-3 sm:pl-4 space-y-0.5 sm:space-y-1 bg-navy-950/40 backdrop-blur-xs py-1.5 rounded-r" data-reveal data-reveal-delay={String(idx * 60)}>
+          <div class="border-l-3 border-adeje-blue dark:border-adeje-gold pl-3 sm:pl-4 space-y-0.5 sm:space-y-1 bg-white/82 dark:bg-navy-950/45 backdrop-blur-xs py-2 pr-2 rounded-r shadow-xs dark:shadow-none" data-reveal data-reveal-delay={String(idx * 60)}>
             {idx === 1 ? (
               <p
-                class="font-display font-bold text-xl sm:text-3xl uppercase text-adeje-gold"
+                class="font-display font-bold text-xl sm:text-3xl uppercase text-adeje-blue dark:text-adeje-gold"
                 data-counter="5"
                 data-counter-suffix="+"
               >
@@ -113,7 +113,7 @@ const marqueeItems = [
               </p>
             ) : idx === 2 ? (
               <p
-                class="font-display font-bold text-xl sm:text-3xl uppercase text-adeje-gold"
+                class="font-display font-bold text-xl sm:text-3xl uppercase text-adeje-blue dark:text-adeje-gold"
                 data-counter="3"
               >
                 {stat.value}
@@ -132,11 +132,11 @@ const marqueeItems = [
                 ))}
               </div>
             ) : (
-              <p class="font-display font-bold text-xl sm:text-3xl uppercase text-adeje-gold">
+              <p class="font-display font-bold text-xl sm:text-3xl uppercase text-adeje-blue dark:text-adeje-gold">
                 {stat.value}
               </p>
             )}
-            <p class="text-[11px] sm:text-sm text-slate-200 leading-snug">{stat.label}</p>
+            <p class="text-[11px] sm:text-sm text-slate-700 dark:text-slate-200 leading-snug font-medium dark:font-normal">{stat.label}</p>
           </div>
         ))}
       </div>
@@ -246,7 +246,7 @@ const marqueeItems = [
             class:list={[
               'card-dynamic clip-cut-tr w-[82vw] max-w-[330px] md:w-auto md:max-w-none shrink-0 snap-center p-5 sm:p-7 flex flex-col justify-between',
               idx === 0
-                ? 'card-spotlight bg-navy-950 text-white shadow-2xl border-2 border-adeje-gold/70'
+                ? 'card-spotlight bg-amber-50 dark:bg-navy-950 text-navy-950 dark:text-white shadow-xl border-2 border-adeje-gold'
                 : 'bg-white dark:bg-navy-900 text-navy-950 dark:text-white border border-paper-200 dark:border-white/10 shadow-sm hover:shadow-xl hover:border-ipsc-kraft',
             ]}
           >
@@ -267,7 +267,7 @@ const marqueeItems = [
               <p
                 class:list={[
                   'mt-2.5 text-xs sm:text-sm leading-relaxed',
-                  idx === 0 ? 'text-slate-300' : 'text-slate-600 dark:text-slate-300',
+                  idx === 0 ? 'text-slate-700 dark:text-slate-300' : 'text-slate-600 dark:text-slate-300',
                 ]}
               >
                 {profile.text}
@@ -280,7 +280,7 @@ const marqueeItems = [
                 class:list={[
                   'group inline-flex items-center gap-2 font-display font-bold text-sm sm:text-base uppercase tracking-wider transition-colors',
                   idx === 0
-                    ? 'text-adeje-gold hover:text-white'
+                    ? 'text-adeje-blue dark:text-adeje-gold hover:text-navy-950 dark:hover:text-white'
                     : 'text-navy-950 dark:text-adeje-gold hover:text-adeje-blue dark:hover:text-white',
                 ]}
               >
@@ -294,33 +294,33 @@ const marqueeItems = [
     </div>
   </section>
 
-  <!-- EXTREME ADEJE SHOOTERS SPOTLIGHT WITH VIVID REAL PHOTO & POSTERS -->
-  <section class="relative overflow-hidden bg-navy-950 text-white py-10 sm:py-18 lg:py-22">
+  <!-- EXTREME ADEJE SHOOTERS SPOTLIGHT — BRIGHT KRAFT/IVORY IN DAY, DEEP NAVY IN NIGHT -->
+  <section class="relative overflow-hidden bg-paper-100 dark:bg-navy-950 text-navy-950 dark:text-white py-10 sm:py-18 lg:py-22 border-b border-paper-200 dark:border-white/10 transition-colors">
     <div class="absolute inset-0">
       <img
         src={assetPath('/images/real/extreme-iv-01.jpg')}
         alt=""
-        class="w-full h-full object-cover opacity-35"
+        class="w-full h-full object-cover opacity-25 dark:opacity-35"
         loading="lazy"
       />
-      <div class="absolute inset-0 bg-gradient-to-r from-navy-950/90 via-navy-950/75 to-navy-950/65"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-white/92 via-paper-50/84 to-paper-100/72 dark:from-navy-950/90 dark:via-navy-950/75 dark:to-navy-950/65"></div>
     </div>
 
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 items-center">
         <div class="lg:col-span-6 space-y-4" data-reveal="left">
-          <span class="inline-flex items-center gap-2 px-3 py-1 bg-ipsc-kraft/20 border border-ipsc-kraft/50 text-ipsc-kraft font-mono text-[11px] sm:text-xs font-bold uppercase tracking-widest">
+          <span class="inline-flex items-center gap-2 px-3 py-1 bg-white/90 dark:bg-ipsc-kraft/20 border border-ipsc-kraft/60 text-ipsc-kraft-dark dark:text-ipsc-kraft font-mono text-[11px] sm:text-xs font-bold uppercase tracking-widest">
             {dict.home.extremeBanner.badge}
           </span>
-          <h2 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-none">
+          <h2 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-none text-navy-950 dark:text-white">
             {dict.home.extremeBanner.title}
           </h2>
-          <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+          <p class="text-slate-700 dark:text-slate-200 text-sm sm:text-base leading-relaxed">
             {dict.home.extremeBanner.subtitle}
           </p>
           <ul class="space-y-2 pt-0.5">
             {dict.home.extremeBanner.highlights.map((item) => (
-              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-100">
+              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-navy-950 dark:text-slate-100 font-medium dark:font-normal">
                 <span class="mt-0.5 w-4 h-4 bg-adeje-gold text-navy-950 flex items-center justify-center text-[10px] font-black shrink-0">
                   ✓
                 </span>
@@ -473,17 +473,16 @@ const marqueeItems = [
     </div>
   </section>
 
-  <!-- FINAL CONVERSION CTA -->
-  <section class="relative overflow-hidden py-10 sm:py-18 bg-navy-950 text-white bg-range-grid">
-    <div class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[28rem] h-36 rounded-full bg-adeje-gold/14 blur-3xl animate-ambient-glow"></div>
+  <!-- FINAL CONVERSION CTA — SUNLIT WARM BANNER IN DAY, DARK IN NIGHT -->
+  <section class="relative overflow-hidden py-10 sm:py-18 bg-gradient-to-br from-amber-50 via-paper-100 to-paper-200/80 dark:from-navy-950 dark:via-navy-950 dark:to-navy-900 text-navy-950 dark:text-white border-t border-ipsc-kraft/35 transition-colors">
     <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 sm:space-y-5" data-reveal>
-      <p class="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-ipsc-kraft">
+      <p class="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-ipsc-kraft-dark dark:text-ipsc-kraft">
         ADEJE SHOOTERS CLUB · TENERIFE
       </p>
-      <h2 class="font-display font-bold text-2xl sm:text-4xl lg:text-5xl uppercase tracking-tight">
+      <h2 class="font-display font-bold text-2xl sm:text-4xl lg:text-5xl uppercase tracking-tight text-navy-950 dark:text-white">
         {dict.home.finalCta.title}
       </h2>
-      <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">
+      <p class="text-slate-700 dark:text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">
         {dict.home.finalCta.subtitle}
       </p>
       <div class="flex flex-col sm:flex-row justify-center gap-3 pt-1">
@@ -495,7 +494,7 @@ const marqueeItems = [
         </a>
         <a
           href={localizedPath(lang, 'contacto')}
-          class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-white/10 hover:bg-white/16 border border-ipsc-kraft/40 text-white font-display font-semibold text-sm sm:text-base uppercase tracking-wider transition-all hover:-translate-y-0.5 active:scale-95"
+          class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-white dark:bg-white/10 hover:bg-paper-50 dark:hover:bg-white/16 border border-navy-950/20 dark:border-ipsc-kraft/40 text-navy-950 dark:text-white font-display font-semibold text-sm sm:text-base uppercase tracking-wider transition-all hover:-translate-y-0.5 active:scale-95"
         >
           {dict.home.finalCta.ctaSecondary}
         </a>

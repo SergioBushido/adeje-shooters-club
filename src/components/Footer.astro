@@ -19,7 +19,7 @@ const { lang, dict } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
-<footer class="bg-navy-950 text-slate-300 border-t border-ipsc-kraft/25 pb-20 lg:pb-0">
+<footer class="bg-white dark:bg-navy-950 text-slate-700 dark:text-slate-300 border-t border-paper-200 dark:border-ipsc-kraft/25 pb-20 lg:pb-0 transition-colors">
   <div class="hazard-stripe w-full opacity-90"></div>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
     <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
@@ -34,18 +34,18 @@ const year = new Date().getFullYear();
             class="w-12 h-14 object-contain"
           />
           <div>
-            <p class="font-display font-extrabold text-lg text-white uppercase tracking-wide">
+            <p class="font-display font-bold text-xl text-navy-950 dark:text-white uppercase tracking-wide">
               {CLUB_INFO.brandName}
             </p>
-            <p class="text-xs text-adeje-sky font-semibold tracking-wider uppercase">
+            <p class="font-mono text-xs text-adeje-blue dark:text-adeje-sky font-bold tracking-wider uppercase">
               {CLUB_INFO.motto}
             </p>
           </div>
         </div>
-        <p class="text-sm leading-relaxed text-slate-300 max-w-md">
+        <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300 max-w-md">
           {dict.footer.tagline}
         </p>
-        <p class="text-xs text-slate-400">
+        <p class="text-xs text-slate-500 dark:text-slate-400">
           {CLUB_INFO.legalName} · Tenerife, Islas Canarias
         </p>
         <div class="flex flex-wrap items-center gap-2 pt-1" role="group" aria-label={dict.nav.languageLabel}>
@@ -57,8 +57,8 @@ const year = new Date().getFullYear();
               class:list={[
                 'inline-flex items-center justify-center p-2 rounded-lg border transition-all duration-200 hover:scale-110',
                 loc === lang
-                  ? 'border-adeje-gold bg-adeje-gold/15 ring-1 ring-adeje-gold'
-                  : 'border-white/15 bg-white/5 opacity-75 hover:opacity-100 hover:border-white/35',
+                  ? 'border-adeje-blue dark:border-adeje-gold bg-adeje-gold/25 dark:bg-adeje-gold/15 ring-1 ring-adeje-blue dark:ring-adeje-gold'
+                  : 'border-paper-200 dark:border-white/15 bg-paper-100 dark:bg-white/5 opacity-80 hover:opacity-100',
               ]}
             >
               <FlagIcon lang={loc} class="w-6 h-4" />
@@ -69,29 +69,29 @@ const year = new Date().getFullYear();
 
       <!-- Navigation -->
       <div>
-        <h3 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-4">
+        <h3 class="font-display font-bold text-sm uppercase tracking-wider text-navy-950 dark:text-white mb-4">
           {dict.footer.navTitle}
         </h3>
         <ul class="space-y-2.5 text-sm">
-          <li><a href={localizedPath(lang)} class="hover:text-adeje-gold transition-colors">{dict.nav.home}</a></li>
-          <li><a href={localizedPath(lang, 'hazte-socio')} class="hover:text-adeje-gold transition-colors">{dict.nav.join}</a></li>
-          <li><a href={localizedPath(lang, 'extreme-adeje-shooters')} class="hover:text-adeje-gold transition-colors">{dict.nav.extreme}</a></li>
-          <li><a href={localizedPath(lang, 'galeria')} class="hover:text-adeje-gold transition-colors">{dict.nav.gallery}</a></li>
-          <li><a href={localizedPath(lang, 'club')} class="hover:text-adeje-gold transition-colors">{dict.nav.club}</a></li>
-          <li><a href={localizedPath(lang, 'contacto')} class="hover:text-adeje-gold transition-colors">{dict.nav.contact}</a></li>
+          <li><a href={localizedPath(lang)} class="hover:text-adeje-blue dark:hover:text-adeje-gold transition-colors">{dict.nav.home}</a></li>
+          <li><a href={localizedPath(lang, 'hazte-socio')} class="hover:text-adeje-blue dark:hover:text-adeje-gold transition-colors">{dict.nav.join}</a></li>
+          <li><a href={localizedPath(lang, 'extreme-adeje-shooters')} class="hover:text-adeje-blue dark:hover:text-adeje-gold transition-colors">{dict.nav.extreme}</a></li>
+          <li><a href={localizedPath(lang, 'galeria')} class="hover:text-adeje-blue dark:hover:text-adeje-gold transition-colors">{dict.nav.gallery}</a></li>
+          <li><a href={localizedPath(lang, 'club')} class="hover:text-adeje-blue dark:hover:text-adeje-gold transition-colors">{dict.nav.club}</a></li>
+          <li><a href={localizedPath(lang, 'contacto')} class="hover:text-adeje-blue dark:hover:text-adeje-gold transition-colors">{dict.nav.contact}</a></li>
         </ul>
       </div>
 
       <!-- Contact & Social -->
       <div>
-        <h3 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-4">
+        <h3 class="font-display font-bold text-sm uppercase tracking-wider text-navy-950 dark:text-white mb-4">
           {dict.footer.contactTitle}
         </h3>
         <ul class="space-y-3 text-sm">
           <li>
             <a
               href={`mailto:${CLUB_INFO.email}`}
-              class="text-adeje-sky hover:text-adeje-gold transition-colors break-all font-medium"
+              class="text-adeje-blue dark:text-adeje-sky hover:underline break-all font-semibold"
             >
               {CLUB_INFO.email}
             </a>
@@ -101,18 +101,18 @@ const year = new Date().getFullYear();
               href={CLUB_INFO.range.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="text-slate-300 hover:text-white transition-colors"
+              class="text-slate-600 dark:text-slate-300 hover:text-navy-950 dark:hover:text-white transition-colors"
             >
               F.I.T.O. Tenerife · La Laguna
             </a>
           </li>
-          <li class="flex items-center gap-3 pt-2">
+          <li class="flex flex-wrap items-center gap-2 pt-2">
             <a
               href={CLUB_INFO.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram Adeje Shooters Club"
-              class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white/8 hover:bg-adeje-gold hover:text-navy-950 text-xs font-bold transition-all hover:-translate-y-0.5"
+              class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-paper-100 dark:bg-white/8 hover:bg-adeje-gold text-navy-950 dark:text-white hover:text-navy-950 border border-paper-200 dark:border-white/10 text-xs font-bold transition-all"
             >
               <span>Instagram</span>
             </a>
@@ -121,7 +121,7 @@ const year = new Date().getFullYear();
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Facebook Adeje Shooters Club"
-              class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white/8 hover:bg-adeje-gold hover:text-navy-950 text-xs font-bold transition-all hover:-translate-y-0.5"
+              class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-paper-100 dark:bg-white/8 hover:bg-adeje-gold text-navy-950 dark:text-white hover:text-navy-950 border border-paper-200 dark:border-white/10 text-xs font-bold transition-all"
             >
               <span>Facebook</span>
             </a>
@@ -131,14 +131,14 @@ const year = new Date().getFullYear();
     </div>
 
     <!-- Legal & Federated bar -->
-    <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
+    <div class="mt-10 pt-6 border-t border-paper-200 dark:border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
       <div class="space-y-1">
-        <p class="text-slate-300 font-medium">{dict.footer.federatedNote}</p>
+        <p class="text-slate-700 dark:text-slate-300 font-medium">{dict.footer.federatedNote}</p>
         <p>© {year} {CLUB_INFO.brandName}. {dict.footer.rights}</p>
       </div>
       <a
         href={localizedPath(lang, 'legal')}
-        class="text-slate-300 hover:text-adeje-gold underline underline-offset-4 transition-colors shrink-0"
+        class="text-adeje-blue dark:text-slate-300 hover:text-navy-950 dark:hover:text-adeje-gold underline underline-offset-4 transition-colors shrink-0 font-medium"
       >
         {dict.footer.legalLink}
       </a>
